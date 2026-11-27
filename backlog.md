@@ -24,8 +24,8 @@
 
 | ID | User Story | Entité | Critères d'acceptation | Statut | Contraintes / Dépendances | Description technique |
 |---|---|---|---|---|---|---|
-| DOC-01 | En tant que chef de projet, je veux un Product Backlog dans le repo afin de piloter tout le travail à réaliser. | — | `backlog.md` à la racine ; chaque ligne a ID, User Story, Entité, Critères d'acceptation, Statut, Contraintes / Dépendances, Description technique. | En cours | Spécifications | Fichier Markdown versionné sur `staging` (`docs: add Product Backlog`). |
-| DOC-02 | En tant que chef de projet, je veux un fichier `AGENTS.md` afin que l'IA connaisse le projet et tienne le backlog à jour seule. | — | `AGENTS.md` décrit la structure, les commandes, les conventions, des exemples et ce qu'il ne faut jamais modifier ; il contient la règle de mise à jour de `backlog.md` ; test réussi sur une ligne du backlog. | À faire | DOC-01 | Conserver le bloc `nextjs-agent-rules` généré par Next.js ; commit `docs: add AGENTS.md`. |
+| DOC-01 | En tant que chef de projet, je veux un Product Backlog dans le repo afin de piloter tout le travail à réaliser. | — | `backlog.md` à la racine ; chaque ligne a ID, User Story, Entité, Critères d'acceptation, Statut, Contraintes / Dépendances, Description technique. | Terminé | Spécifications | Fichier Markdown versionné sur `staging` (`docs: add Product Backlog`). |
+| DOC-02 | En tant que chef de projet, je veux un fichier `AGENTS.md` afin que l'IA connaisse le projet et tienne le backlog à jour seule. | — | `AGENTS.md` décrit la structure, les commandes, les conventions, des exemples et ce qu'il ne faut jamais modifier ; il contient la règle de mise à jour de `backlog.md` ; test réussi sur une ligne du backlog. | En cours | DOC-01 | Conserver le bloc `nextjs-agent-rules` généré par Next.js ; commit `docs: add AGENTS.md`. |
 
 ## Phase 4 — Données et authentification
 
