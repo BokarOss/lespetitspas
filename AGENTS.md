@@ -117,7 +117,9 @@ Avant de déclarer une tâche terminée :
 - **Composants** : Server Components par défaut. `"use client"` seulement quand il faut de l'interactivité (formulaire, compteur, filtre).
 - **Écritures en base** : par des Server Actions (`"use server"`), jamais par une clé secrète côté navigateur.
 - **Sécurité** : chaque règle d'accès est appliquée deux fois : dans l'interface (redirection) **et** dans la base (RLS). L'interface seule ne suffit jamais.
+- **Règle de construction des écrans (obligatoire)** : tous les écrans sont construits avec les composants ShadCN (`src/components/ui/`, ajoutés avec `pnpm dlx shadcn@latest add <composant>`) et respectent la charte « Nuage » ci-dessous, déjà configurée dans `src/app/globals.css`. Utilise les couleurs du thème (`bg-primary`, `text-muted-foreground`, `border-border`…) plutôt que des couleurs écrites en dur.
 - **UI** : réutiliser les composants de `src/components/ui/` avant d'en créer un nouveau. Combiner les classes avec `cn()` de `@/lib/utils`.
+- **Clients Supabase** : `@/lib/supabase/server` dans les Server Components et Server Actions ; `@/lib/supabase/client` seulement dans un Client Component qui en a besoin. Schéma exact des tables : `docs/datamodel.md`.
 - **Imports** : toujours par l'alias `@/` (par exemple `@/components/ui/button`), jamais par `../../`.
 - **Charte « Nuage »** (détails dans `docs/design/script-figma-make.md`) :
   - principale `#2A72B8` (texte blanc) ; bleu clair `#E6F3FC` (texte `#1F5F99`) ;
@@ -168,7 +170,7 @@ import { Button } from "@/components/ui/button";
 
 export function SendButton() {
   return (
-    <Button className="h-11 rounded-xl bg-[#2A72B8] text-white hover:bg-[#1F5F99]">
+    <Button className="h-11 rounded-lg bg-primary text-primary-foreground hover:bg-primary/90">
       Envoyer
     </Button>
   );
