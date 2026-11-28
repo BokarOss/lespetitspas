@@ -1,19 +1,20 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Check, MessageCircle, Plus, TriangleAlert, X } from "lucide-react";
+import { ArrowLeft, Check, MessageCircle, TriangleAlert, X } from "lucide-react";
 import { AppHeader } from "@/components/app-header";
 import { DayPicker } from "@/components/day-picker";
 import { EventTimeline, type TimelineEvent } from "@/components/event-timeline";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { requireRole } from "@/lib/auth";
 import { formatAge, initials, sectionLabel, SECTION_BADGE, type Section } from "@/lib/children";
-import { formatLongDay, formatShortDateTime, isValidDay, parisDay, parisDayRange, shiftDay } from "@/lib/dates";
+import { formatLongDay, formatShortDateTime, isValidDay, parisDay, parisDayRange, parisTime, shiftDay } from "@/lib/dates";
 import { createClient } from "@/lib/supabase/server";
 import { cn } from "@/lib/utils";
+import { EventForm } from "./event-form";
 
 type PageProps = {
   params: Promise<{ id: string }>;
@@ -63,7 +64,8 @@ async function ChildDetail({ params, searchParams }: PageProps) {
       .eq("child_id", id)
       .gte("occurred_at", start)
       .lt("occurred_at", end)
-      .order("occurred_at"),
+      .order("occurred_at")
+      .order("created_at"),
   ]);
 
   const timeline: TimelineEvent[] = (events ?? []).map((e) => ({
@@ -194,12 +196,14 @@ async function ChildDetail({ params, searchParams }: PageProps) {
           <h2 id="journee" className="font-heading text-xl font-bold">
             Journée
           </h2>
-          {/* Le formulaire de saisie arrive à l'étape 4 (US-04). */}
-          <Button className="h-11 w-full rounded-lg text-base sm:w-fit" disabled>
-            <Plus aria-hidden />
-            Ajouter un événement
-          </Button>
         </div>
+        <EventForm
+          childId={child.id}
+          childFirstName={child.first_name}
+          medicationAllowed={child.medication_allowed}
+          day={day}
+          defaultTime={day === today ? parisTime() : "12:00"}
+        />
         <DayPicker
           basePath={`/staff/children/${child.id}`}
           day={day}

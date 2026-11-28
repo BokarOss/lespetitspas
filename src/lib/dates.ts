@@ -18,6 +18,24 @@ export function shiftDay(day: string, delta: number) {
   return d.toISOString().slice(0, 10);
 }
 
+// Heure actuelle à Paris, « HH:MM » (valeur par défaut des champs heure).
+export function parisTime(date = new Date()) {
+  return new Intl.DateTimeFormat("fr-FR", {
+    timeZone: TZ,
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(date);
+}
+
+export function isValidTime(value: unknown): value is string {
+  return typeof value === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(value);
+}
+
+// Un jour + une heure de Paris → instant ISO (pour occurred_at).
+export function parisDateTime(day: string, time: string) {
+  return new Date(`${day}T${time}:00${parisOffset(day)}`).toISOString();
+}
+
 // Décalage de Paris par rapport à UTC ce jour-là (« +01:00 » l'hiver, « +02:00 » l'été).
 function parisOffset(day: string) {
   const name = new Intl.DateTimeFormat("en-US", { timeZone: TZ, timeZoneName: "longOffset" })

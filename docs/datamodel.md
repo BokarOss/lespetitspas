@@ -80,11 +80,13 @@ Contenu de `events.details` selon le type :
 
 | `type` | Exemple de `details` |
 |---|---|
-| `repas` | `{"quality": "bien_mange", "comment": "..."}` |
-| `sieste` | `{"start": "12:45", "end": "14:30"}` |
-| `activite` | `{"kind": "peinture", "description": "..."}` |
+| `repas` | `{"moment": "midi", "quality": "tout", "note": "..."}` — moment : matin, midi, gouter ; quality : tout, moitie, peu, rien |
+| `sieste` | `{"start": "12:45", "end": "14:30", "quality": "calme", "note": "..."}` — quality : calme, agitee, reveil_precoce |
+| `activite` | `{"name": "Peinture", "note": "..."}` |
 | `medicament` | `{"name": "...", "dose": "...", "authorization_checked": true}` |
-| `incident` | `{"severity": "legere", "description": "..."}` |
+| `incident` | `{"kind": "chute", "severity": "leger", "note": "..."}` — kind : chute, morsure, fievre, autre ; severity : leger, modere, urgent |
+
+L'heure de l'événement est dans `occurred_at` (pour une sieste : son heure de début). `note` est toujours facultative.
 
 Les suppressions sont en cascade : supprimer un enfant supprime ses liens, ses événements et ses messages.
 
