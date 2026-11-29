@@ -142,6 +142,18 @@ async function Greeting() {
   return <h1 className="font-heading text-2xl font-bold">Bonjour{data?.first_name ? ` ${data.first_name}` : ""} !</h1>;
 }
 
+// Affiché après une redirection depuis la page d'un enfant non rattaché au parent.
+async function AccessNotice({ searchParams }: { searchParams: Promise<{ acces?: string }> }) {
+  const { acces } = await searchParams;
+  if (acces !== "refuse") return null;
+  return (
+    <p role="alert" className="mb-5 rounded-lg border border-warning/40 bg-warning/5 px-4 py-3 text-warning">
+      Cette page n&apos;est pas accessible depuis votre compte. Vous ne pouvez consulter que la journée de vos
+      enfants.
+    </p>
+  );
+}
+
 function Skeleton() {
   return (
     <div className="grid gap-4 sm:grid-cols-2" aria-busy="true" aria-label="Chargement de vos enfants">
@@ -152,11 +164,14 @@ function Skeleton() {
   );
 }
 
-export default function Page() {
+export default function Page({ searchParams }: { searchParams: Promise<{ acces?: string }> }) {
   return (
     <>
       <AppHeader />
       <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-6 sm:py-8">
+        <Suspense fallback={null}>
+          <AccessNotice searchParams={searchParams} />
+        </Suspense>
         <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <Suspense fallback={<h1 className="font-heading text-2xl font-bold">Bonjour !</h1>}>
