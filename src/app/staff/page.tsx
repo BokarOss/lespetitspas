@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { AppHeader } from "@/components/app-header";
+import { StaffNav } from "@/components/staff-nav";
 import { requireRole } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { formatAge, initials, type Section } from "@/lib/children";
@@ -62,6 +63,9 @@ export default function Page() {
     <>
       <AppHeader />
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6 sm:py-8">
+        <Suspense fallback={null}>
+          <StaffNav current="children" />
+        </Suspense>
         <h1 className="mb-5 font-heading text-2xl font-bold">Les enfants</h1>
         <Suspense fallback={<ListSkeleton />}>
           <StaffChildren />
