@@ -62,12 +62,13 @@ export function ChildrenList({ items }: { items: ChildCard[] }) {
         </div>
 
         <Tabs value={filter} onValueChange={(v) => setFilter(v as Filter)}>
-          <TabsList aria-label="Filtrer par section" className="h-11 w-full sm:w-fit">
-            <TabsTrigger value="all" className="px-3">
+          {/* Zones cliquables d'au moins 44 px (usage debout, d'une main). */}
+          <TabsList aria-label="Filtrer par section" className="w-full group-data-horizontal/tabs:h-auto sm:w-fit">
+            <TabsTrigger value="all" className="h-11 px-3">
               Toutes
             </TabsTrigger>
             {SECTIONS.map((s) => (
-              <TabsTrigger key={s.value} value={s.value} className="px-3">
+              <TabsTrigger key={s.value} value={s.value} className="h-11 px-3">
                 {s.label}
               </TabsTrigger>
             ))}

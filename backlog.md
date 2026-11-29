@@ -49,7 +49,7 @@
 | US-04 | En tant que membre de l'équipe, je veux saisir un événement en quelques gestes afin de noter la journée sans papier. | events | Types repas (qualité), sieste (début / fin), activité (type), médicament, incident (gravité) ; l'événement apparaît aussitôt dans la timeline avec mon prénom. | Terminé | US-03 | Formulaire sur la fiche enfant ; insertion dans `events` avec `author_id`. |
 | US-05 | En tant que directrice, je veux bloquer la saisie d'un médicament sans autorisation parentale afin d'éviter toute erreur. | events, children | Enfant sans autorisation → message clair et enregistrement bloqué ; avec autorisation → confirmation obligatoire avant d'enregistrer. | Terminé | US-04 | Contrôle côté interface et côté serveur ; cas testé explicitement. |
 | US-06 | En tant que membre de l'équipe, je veux lire et traiter les messages des parents afin de ne rien oublier. | messages | `/staff/messages` : tri du plus récent au plus ancien ; statuts nouveau, lu, traité ; ouvrir un message le passe en « lu » ; bouton « traité ». | Terminé | US-01 | Mise à jour de `messages.status`. |
-| US-07 | En tant que membre de l'équipe, je veux une interface utilisable sur téléphone afin de saisir debout, d'une main. | — | Tous les écrans de l'équipe lisibles à 390 px ; zones cliquables d'au moins 44 px. | À faire | US-02 à US-06 | Tailwind responsive ; vérification en largeur mobile. |
+| US-07 | En tant que membre de l'équipe, je veux une interface utilisable sur téléphone afin de saisir debout, d'une main. | — | Tous les écrans de l'équipe lisibles à 390 px ; zones cliquables d'au moins 44 px. | Terminé | US-02 à US-06 | Tailwind responsive ; vérification en largeur mobile. |
 
 ## Phase 6 — Vue parent et messagerie
 
