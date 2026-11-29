@@ -37,3 +37,8 @@ export function formatAge(birthDate: string, today = new Date()) {
   const rest = months % 12;
   return rest === 0 ? `${years} ans` : `${years} ans et ${rest} mois`;
 }
+
+// « de Sarah », mais « d'Ana Maria » / « d'Ilyès » (élision devant une voyelle).
+export function deName(firstName: string) {
+  return /^[aeiouyhàâäéèêëîïôöùûü]/i.test(firstName.trim()) ? `d'${firstName}` : `de ${firstName}`;
+}
