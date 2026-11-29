@@ -9,7 +9,9 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
-export type MessageStatus = "nouveau" | "lu" | "traite";
+import { MESSAGE_STATUS as STATUS, type MessageStatus } from "@/lib/messages";
+
+export type { MessageStatus };
 
 export type MessageRow = {
   id: string;
@@ -19,12 +21,6 @@ export type MessageRow = {
   when: string; // déjà formaté : « 29/11 à 08 h 12 »
   content: string;
   status: MessageStatus;
-};
-
-const STATUS: Record<MessageStatus, { label: string; className: string }> = {
-  nouveau: { label: "Nouveau", className: "bg-primary text-primary-foreground" },
-  lu: { label: "Lu", className: "bg-muted text-muted-foreground" },
-  traite: { label: "Traité", className: "bg-success text-white" },
 };
 
 function MessageItem({ message }: { message: MessageRow }) {
