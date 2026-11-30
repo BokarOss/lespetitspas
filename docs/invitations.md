@@ -30,7 +30,7 @@ Contenu de l'e-mail : objet « Vous êtes invité à suivre la journée de [pré
 |---|---|
 | `RESEND_API_KEY`, `RESEND_FROM_EMAIL` | `.env.local` + Vercel (Production, Preview) |
 | `SUPABASE_SERVICE_ROLE_KEY` | `.env.local` (clé test) + Vercel (Preview : clé test, Production : clé prod) |
-| `NEXT_PUBLIC_APP_URL` | `.env.local` + Vercel : sert à construire le lien de l'e-mail |
+| `NEXT_PUBLIC_APP_URL` | `.env.local` seulement : sert à construire le lien de l'e-mail. Sur Vercel, inutile : Preview utilise `VERCEL_BRANCH_URL`, Production `VERCEL_PROJECT_PRODUCTION_URL` (variables système) |
 | `INVITATION_WEBHOOK_SECRET` | `.env.local` + Vercel + en-tête du webhook Supabase (même valeur des deux côtés) |
 | `RESEND_TEST_TO` | `.env.local` + Vercel **Preview** seulement, jamais Production : adresse du compte Resend |
 

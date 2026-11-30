@@ -66,5 +66,10 @@ export function appUrl() {
   if (process.env.VERCEL_ENV === "preview" && process.env.VERCEL_BRANCH_URL) {
     return `https://${process.env.VERCEL_BRANCH_URL}`;
   }
-  return (process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000").replace(/\/+$/, "");
+  // En Production, sans NEXT_PUBLIC_APP_URL, on prend le domaine de production
+  // fourni par Vercel (variable système), jamais localhost.
+  const production = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  const url =
+    process.env.NEXT_PUBLIC_APP_URL ?? (production ? `https://${production}` : "http://localhost:3000");
+  return url.replace(/\/+$/, "");
 }
