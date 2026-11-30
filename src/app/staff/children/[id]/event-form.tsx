@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { startTransition, useActionState, useState } from "react";
 import { Moon, Palette, Pill, Plus, TriangleAlert, Utensils, type LucideIcon } from "lucide-react";
 import { addEvent } from "@/app/actions/events";
 import { Button } from "@/components/ui/button";
@@ -129,7 +129,18 @@ export function EventForm({ childId, childFirstName, medicationAllowed, day, def
         <CardTitle className="font-heading text-lg">Nouvel événement pour {childFirstName}</CardTitle>
       </CardHeader>
       <CardContent>
-        <form action={action} className="flex flex-col gap-5">
+        {/* BUG001 : avec <form action={…}>, React 19 vide le formulaire après chaque
+            envoi, même quand le serveur renvoie une erreur (sieste mal remplie…) :
+            l'équipe devait tout ressaisir. On envoie donc nous-mêmes les données,
+            sans réinitialisation automatique : en cas d'erreur, la saisie reste. */}
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            const data = new FormData(e.currentTarget);
+            startTransition(() => action(data));
+          }}
+          className="flex flex-col gap-5"
+        >
           <input type="hidden" name="child_id" value={childId} />
           <input type="hidden" name="day" value={day} />
           <input type="hidden" name="type" value={type} />
