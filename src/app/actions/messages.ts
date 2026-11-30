@@ -1,8 +1,10 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { after } from "next/server";
 import { requireRole } from "@/lib/auth";
 import { MESSAGE_MAX } from "@/lib/messages";
+import { notifyStaffOfMessage } from "@/lib/notifications";
 import { createClient } from "@/lib/supabase/server";
 
 export type MessageFormState = { error?: string; sent?: boolean; childId?: string } | undefined;
@@ -35,7 +37,14 @@ export async function sendMessage(_prev: MessageFormState, formData: FormData): 
   const { error } = await supabase.from("messages").insert({ child_id: childId, author_id: user.id, content });
   if (error) return { ...keep, error: "Le message n'a pas pu être envoyé. Réessayez dans un instant." };
 
-  // TODO Phase 7 : envoyer un email Resend au staff ici
+  // US-15 : e-mail au staff, envoyé APRÈS la réponse au parent (after) :
+  // le parent n'attend pas Resend, et un échec d'e-mail n'annule pas le message,
+  // qui est déjà enregistré et visible dans /staff/messages.
+  const sentAt = new Date();
+  after(async () => {
+    const result = await notifyStaffOfMessage({ parentId: user.id, childId, sentAt });
+    if (result.error) console.error("[notification staff]", result.error, `(${result.sent} envoyé(s))`);
+  });
 
   revalidatePath("/parent", "layout");
   revalidatePath("/staff", "layout");

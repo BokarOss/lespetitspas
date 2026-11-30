@@ -60,6 +60,11 @@ export function escapeHtml(value: string) {
 }
 
 // URL publique de l'application (sans « / » final).
+// Sur un déploiement Preview (staging), l'adresse de la branche fournie par
+// Vercel, pour que les liens des e-mails de test ouvrent bien staging.
 export function appUrl() {
+  if (process.env.VERCEL_ENV === "preview" && process.env.VERCEL_BRANCH_URL) {
+    return `https://${process.env.VERCEL_BRANCH_URL}`;
+  }
   return (process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000").replace(/\/+$/, "");
 }
