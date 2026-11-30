@@ -1,12 +1,12 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { ArrowLeft, Heart } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { AppHeader } from "@/components/app-header";
 import { DayPicker } from "@/components/day-picker";
+import { EmptyState } from "@/components/empty-state";
 import { EventTimeline, type TimelineEvent } from "@/components/event-timeline";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Card, CardContent } from "@/components/ui/card";
 import { requireRole } from "@/lib/auth";
 import { deName, initials } from "@/lib/children";
 import { formatLongDay, isValidDay, parisDay, parisDayRange, shiftDay } from "@/lib/dates";
@@ -75,10 +75,13 @@ async function ChildDay({ params, searchParams }: PageProps) {
     authorFirstName: firstNames.get(e.author_id) ?? null,
   }));
 
-  const emptyText =
-    day === today
-      ? `La journée ${deName(child.first_name)} n'a pas encore commencé. Les moments saisis par l'équipe apparaîtront ici.`
-      : `Rien n'a été noté pour ${child.first_name} ce jour-là.`;
+  const isToday = day === today;
+  const emptyText = isToday
+    ? `La journée ${deName(child.first_name)} n'a pas encore commencé`
+    : `Rien n'a été noté pour ${child.first_name} ce jour-là`;
+  const emptyHint = isToday
+    ? "Dès que l'équipe notera un repas, une sieste ou une activité, vous le verrez ici."
+    : "Utilisez les flèches pour consulter un autre jour.";
 
   return (
     <div className="flex flex-col gap-5">
@@ -107,15 +110,11 @@ async function ChildDay({ params, searchParams }: PageProps) {
       />
 
       {error ? (
-        <Card className="border-danger/30">
-          <CardContent className="flex flex-col items-center gap-2 py-8 text-center">
-            <Heart aria-hidden className="size-8 text-danger" />
-            <p className="font-medium">Oups, nous n&apos;arrivons pas à afficher cette journée pour le moment.</p>
-            <p className="text-muted-foreground">Rechargez la page dans un instant. Si cela continue, contactez la crèche.</p>
-          </CardContent>
-        </Card>
+        <EmptyState tone="error" title="Oups, nous n'arrivons pas à afficher cette journée">
+          Rechargez la page dans un instant. Si cela continue, contactez la crèche.
+        </EmptyState>
       ) : (
-        <EventTimeline events={timeline} emptyText={emptyText} />
+        <EventTimeline events={timeline} emptyText={emptyText} emptyHint={emptyHint} />
       )}
     </div>
   );

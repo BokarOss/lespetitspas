@@ -1,7 +1,8 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { ChevronRight, Heart, Send } from "lucide-react";
+import { Baby, ChevronRight, Send } from "lucide-react";
 import { AppHeader } from "@/components/app-header";
+import { EmptyState } from "@/components/empty-state";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -18,17 +19,6 @@ function one<T>(value: T | T[] | null | undefined): T | null {
   return Array.isArray(value) ? (value[0] ?? null) : (value ?? null);
 }
 
-function Message({ children, tone = "info" }: { children: React.ReactNode; tone?: "info" | "error" }) {
-  return (
-    <Card className={cn(tone === "error" && "border-danger/30")}>
-      <CardContent className="flex flex-col items-center gap-2 py-8 text-center">
-        <Heart aria-hidden className={cn("size-8", tone === "error" ? "text-danger" : "text-primary")} />
-        {children}
-      </CardContent>
-    </Card>
-  );
-}
-
 // Enfants du parent connecté uniquement : filtre explicite sur family_members
 // (profile_id = moi) ET filtrage par la RLS côté base.
 async function MyChildren() {
@@ -42,10 +32,9 @@ async function MyChildren() {
 
   if (error) {
     return (
-      <Message tone="error">
-        <p className="font-medium">Oups, nous n&apos;arrivons pas à afficher vos enfants pour le moment.</p>
-        <p className="text-muted-foreground">Rechargez la page dans un instant. Si cela continue, contactez la crèche.</p>
-      </Message>
+      <EmptyState tone="error" title="Oups, nous n'arrivons pas à afficher vos enfants">
+        Rechargez la page dans un instant. Si cela continue, contactez la crèche.
+      </EmptyState>
     );
   }
 
@@ -56,12 +45,10 @@ async function MyChildren() {
 
   if (children.length === 0) {
     return (
-      <Message>
-        <p className="font-medium">Aucun enfant n&apos;est encore rattaché à votre compte.</p>
-        <p className="text-muted-foreground">
-          Contactez la crèche : l&apos;équipe fera le lien et vous verrez ici la journée de votre enfant.
-        </p>
-      </Message>
+      <EmptyState icon={Baby} title="Bienvenue ! Aucun enfant n'est encore rattaché à votre compte">
+        Contactez la crèche : l&apos;équipe fera le lien en quelques minutes, puis vous retrouverez ici la journée
+        de votre enfant.
+      </EmptyState>
     );
   }
 

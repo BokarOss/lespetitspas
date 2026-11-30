@@ -1,4 +1,5 @@
-import { Moon, Palette, Pill, TriangleAlert, Utensils, type LucideIcon } from "lucide-react";
+import { Moon, Palette, Pill, Sun, TriangleAlert, Utensils, type LucideIcon } from "lucide-react";
+import { EmptyState } from "@/components/empty-state";
 import { formatTime } from "@/lib/dates";
 import { describeEvent, eventLabel } from "@/lib/events";
 import { cn } from "@/lib/utils";
@@ -20,12 +21,22 @@ const ICONS: Record<string, { icon: LucideIcon; className: string }> = {
 };
 
 // Timeline d'une journée, partagée par la fiche staff et la journée parent.
-export function EventTimeline({ events, emptyText }: { events: TimelineEvent[]; emptyText: string }) {
+export function EventTimeline({
+  events,
+  emptyText,
+  emptyHint,
+  emptyAction,
+}: {
+  events: TimelineEvent[];
+  emptyText: string;
+  emptyHint?: React.ReactNode;
+  emptyAction?: React.ReactNode;
+}) {
   if (events.length === 0) {
     return (
-      <p className="rounded-lg border border-dashed border-border bg-card px-4 py-8 text-center text-muted-foreground">
-        {emptyText}
-      </p>
+      <EmptyState title={emptyText} icon={Sun} action={emptyAction}>
+        {emptyHint}
+      </EmptyState>
     );
   }
 

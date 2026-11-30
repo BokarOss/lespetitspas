@@ -1,7 +1,8 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { ArrowLeft, Heart, MessageCircle } from "lucide-react";
+import { ArrowLeft, Baby, MessageCircle } from "lucide-react";
 import { AppHeader } from "@/components/app-header";
+import { EmptyState } from "@/components/empty-state";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { requireRole } from "@/lib/auth";
@@ -16,15 +17,11 @@ function one<T>(value: T | T[] | null | undefined): T | null {
   return Array.isArray(value) ? (value[0] ?? null) : (value ?? null);
 }
 
-function ErrorCard({ children }: { children: React.ReactNode }) {
+function ErrorCard({ title }: { title: string }) {
   return (
-    <Card className="border-danger/30">
-      <CardContent className="flex flex-col items-center gap-2 py-8 text-center">
-        <Heart aria-hidden className="size-8 text-danger" />
-        <p className="font-medium">{children}</p>
-        <p className="text-muted-foreground">Rechargez la page dans un instant. Si cela continue, contactez la crèche.</p>
-      </CardContent>
-    </Card>
+    <EmptyState tone="error" title={title}>
+      Rechargez la page dans un instant. Si cela continue, contactez la crèche.
+    </EmptyState>
   );
 }
 
@@ -37,7 +34,7 @@ async function NewMessage() {
     .select("child:children(id, first_name)")
     .eq("profile_id", user.id);
 
-  if (error) return <ErrorCard>Oups, le formulaire ne peut pas s&apos;afficher pour le moment.</ErrorCard>;
+  if (error) return <ErrorCard title="Oups, le formulaire ne peut pas s'afficher pour le moment" />;
 
   const children = (links ?? [])
     .map((l) => one<Child>(l.child))
@@ -46,12 +43,9 @@ async function NewMessage() {
 
   if (children.length === 0) {
     return (
-      <Card>
-        <CardContent className="py-8 text-center">
-          <p className="font-medium">Aucun enfant n&apos;est encore rattaché à votre compte.</p>
-          <p className="text-muted-foreground">Contactez la crèche pour que l&apos;équipe fasse le lien.</p>
-        </CardContent>
-      </Card>
+      <EmptyState icon={Baby} title="Aucun enfant n'est encore rattaché à votre compte">
+        Contactez la crèche : dès que l&apos;équipe aura fait le lien, vous pourrez lui écrire d&apos;ici.
+      </EmptyState>
     );
   }
 
@@ -74,13 +68,14 @@ async function History() {
     .eq("author_id", user.id)
     .order("created_at", { ascending: false });
 
-  if (error) return <ErrorCard>Oups, vos messages ne peuvent pas s&apos;afficher pour le moment.</ErrorCard>;
+  if (error) return <ErrorCard title="Oups, vos messages ne peuvent pas s'afficher pour le moment" />;
 
   if (!messages || messages.length === 0) {
     return (
-      <p className="rounded-lg border border-dashed border-border bg-card px-4 py-8 text-center text-muted-foreground">
-        Vous n&apos;avez pas encore envoyé de message à l&apos;équipe.
-      </p>
+      <EmptyState icon={MessageCircle} title="Vous n'avez pas encore envoyé de message à l'équipe">
+        Une question, un changement d&apos;horaire, une petite fièvre ? Les messages que vous enverrez à l&apos;équipe
+        apparaîtront ici, avec leur suivi.
+      </EmptyState>
     );
   }
 
