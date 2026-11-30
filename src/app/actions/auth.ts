@@ -35,3 +35,44 @@ export async function signOut() {
   await supabase.auth.signOut();
   redirect("/login");
 }
+
+export type PasswordState = { error?: string } | undefined;
+
+const PASSWORD_MIN = 8;
+
+// Page « Choisir mon mot de passe » (lien d'invitation US-14) : le parent est
+// déjà connecté par le lien, il définit son mot de passe puis arrive chez lui.
+export async function setPassword(
+  _prev: PasswordState,
+  formData: FormData,
+): Promise<PasswordState> {
+  const password = String(formData.get("password") ?? "");
+  const confirm = String(formData.get("confirm") ?? "");
+
+  if (password.length < PASSWORD_MIN) {
+    return { error: `Votre mot de passe doit contenir au moins ${PASSWORD_MIN} caractères.` };
+  }
+  if (password !== confirm) {
+    return { error: "Les deux mots de passe ne sont pas identiques." };
+  }
+
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) {
+    return { error: "Votre lien a expiré. Contactez la crèche pour recevoir une nouvelle invitation." };
+  }
+
+  const { error } = await supabase.auth.updateUser({ password });
+  if (error) {
+    return {
+      error:
+        error.code === "same_password"
+          ? "Choisissez un mot de passe différent de l'ancien."
+          : "Le mot de passe n'a pas pu être enregistré. Réessayez dans un instant.",
+    };
+  }
+
+  redirect(homeFor(await getRole(supabase, user.id)));
+}

@@ -114,3 +114,4 @@ Règle médicament : la base refuse un événement `medicament` si l'enfant a `m
 | 4 | [`04-seed-test.sql`](sql/04-seed-test.sql) | rôle staff, 3 enfants, liens parents | **non** (test seulement) |
 | 5 | [`05-test-rls.sql`](sql/05-test-rls.sql) | vérification des RLS (rollback) | **non** |
 | 7 | [`07-staff-first-names.sql`](sql/07-staff-first-names.sql) | prénom des auteurs staff lisible par les parents (fonction, sans ouvrir `profiles`) | oui |
+| 8 | [`08-service-role-emails.sql`](sql/08-service-role-emails.sql) | lecture de `profiles` et `children` par la clé secrète, côté serveur, pour les e-mails (Phase 7) | oui |
