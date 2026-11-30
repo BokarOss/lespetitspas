@@ -6,6 +6,7 @@ import { EmptyState } from "@/components/empty-state";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { WeatherCard, WeatherCardSkeleton } from "@/components/weather-card";
 import { requireRole } from "@/lib/auth";
 import { deName, initials } from "@/lib/children";
 import { formatTime, parisDay, parisDayRange } from "@/lib/dates";
@@ -174,6 +175,9 @@ export default function Page({ searchParams }: { searchParams: Promise<{ acces?:
             Envoyer un message à l&apos;équipe
           </Link>
         </div>
+        <Suspense fallback={<WeatherCardSkeleton />}>
+          <WeatherCard />
+        </Suspense>
         <Suspense fallback={<Skeleton />}>
           <MyChildren />
         </Suspense>
