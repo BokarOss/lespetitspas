@@ -12,16 +12,24 @@ export type InvitationResult =
 // (family_members.profile_id pointe vers profiles) : le lien Supabase sert à
 // lui faire définir son mot de passe.
 export async function sendParentInvitation(profileId: string, childId: string): Promise<InvitationResult> {
-  const admin = createAdminClient();
+  let admin: ReturnType<typeof createAdminClient>;
+  try {
+    admin = createAdminClient();
+  } catch (e) {
+    return { ok: false, status: 500, error: e instanceof Error ? e.message : "Configuration Supabase invalide" };
+  }
 
   const [{ data: parent, error: parentError }, { data: child, error: childError }] = await Promise.all([
     admin.from("profiles").select("email, first_name, role").eq("id", profileId).maybeSingle(),
     admin.from("children").select("first_name").eq("id", childId).maybeSingle(),
   ]);
 
-  // Erreur de lecture (clé, droits…) : on la remonte telle quelle, sans valeur secrète.
+  // Erreur de lecture (droits, réseau…) : on remonte le code Postgres seulement,
+  // jamais le message brut, qui peut contenir des en-têtes (donc la clé).
   const readError = parentError ?? childError;
-  if (readError) return { ok: false, status: 500, error: `Lecture Supabase impossible : ${readError.message}` };
+  if (readError) {
+    return { ok: false, status: 500, error: `Lecture Supabase impossible (code ${readError.code || "inconnu"})` };
+  }
 
   if (!parent?.email || !child) return { ok: false, status: 404, error: "Parent ou enfant introuvable" };
   if (parent.role !== "parent") return { ok: false, status: 422, error: "Ce profil n'est pas un parent" };
@@ -33,7 +41,7 @@ export async function sendParentInvitation(profileId: string, childId: string): 
     email: parent.email,
   });
   if (error || !link.properties?.hashed_token) {
-    return { ok: false, status: 502, error: `Lien Supabase impossible : ${error?.message ?? "jeton absent"}` };
+    return { ok: false, status: 502, error: `Lien Supabase impossible (code ${error?.code ?? "jeton absent"})` };
   }
 
   // Le lien passe par notre route /auth/confirm, qui vérifie le jeton côté
