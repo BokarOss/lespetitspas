@@ -1,5 +1,6 @@
 import "server-only";
 import { deName } from "@/lib/children";
+import { formatTime } from "@/lib/dates";
 import { appUrl, escapeHtml, sendEmail } from "@/lib/email";
 import { createAdminClient } from "@/lib/supabase/admin";
 
@@ -51,14 +52,14 @@ export async function notifyStaffOfMessage({
 
 function staffEmail({ parentName, childName, sentAt }: { parentName: string; childName: string; sentAt: Date }) {
   const subject = `Nouveau message de ${parentName} pour ${childName}`;
-  const when = new Intl.DateTimeFormat("fr-FR", {
+  // BUG002 : heure au format de la charte (« 23 h 35 », pas « 23:35 »).
+  const date = new Intl.DateTimeFormat("fr-FR", {
     timeZone: "Europe/Paris",
     weekday: "long",
     day: "numeric",
     month: "long",
-    hour: "2-digit",
-    minute: "2-digit",
   }).format(sentAt);
+  const when = `${date} à ${formatTime(sentAt.toISOString())}`;
   const url = `${appUrl()}/staff/messages`;
 
   const text = [
