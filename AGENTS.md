@@ -41,6 +41,16 @@ Ne modifie jamais les colonnes ID, User Story ou Critères d'acceptation d'une l
 4. Ne supprime ni ne réécris un scénario sans l'accord de l'utilisateur : c'est lui qui garde la main sur les scénarios. Tu peux en proposer de nouveaux.
 5. Puis propose le commit : `git add docs/recette/ && git commit -m "docs: maj cahier de recette"`.
 
+## 2 ter. Tableau de bugs : règle de mise à jour (obligatoire)
+
+`docs/recette/bugs.md` recense uniquement les anomalies (BUG001, BUG002…).
+
+1. **À chaque bug détecté ou corrigé**, mets à jour `docs/recette/bugs.md` : description en une phrase, page concernée, comportement attendu, comportement observé, sévérité (**Bloquant**, **Majeur** ou **Mineur**), statut (**Nouveau**, **En cours** ou **Corrigé**) et ID du commit ou de la PR de correction.
+2. Propose la sévérité ; c'est l'utilisateur qui la valide, ainsi que la priorité.
+3. Un bug **Bloquant** ou **Majeur** se corrige sur une branche dédiée (`fix/bugXXX-…`), créée depuis `staging`, testée, puis fusionnée dans `staging` avec l'accord de l'utilisateur.
+4. Mets aussi à jour le scénario concerné dans `docs/recette/cahierrecette.md` (KO, puis OK une fois rejoué).
+5. Puis propose le commit : `git add docs/recette/ && git commit -m "docs: maj tableau de bugs"`.
+
 ## 3. Stack
 
 - **Next.js 16** (App Router, dossier `src/`, TypeScript, Turbopack) : voir le bloc « This is NOT the Next.js you know » en bas de ce fichier.

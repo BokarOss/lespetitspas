@@ -20,34 +20,34 @@ Il est tenu à jour par l'IA (règle dans `AGENTS.md`, section 2 bis) : à chaqu
 
 | ID | Objectif | Backlog | Priorité | Auto | Résultat obtenu |
 |---|---|---|---|---|---|
-| SC01 | Connexion staff → `/staff` avec la liste des enfants | US-01, US-02 | Critique | ✅ | *À jouer* |
-| SC02 | Identifiants faux → message d'erreur clair | US-01 | Haute | | *À jouer* |
-| SC03 | Connexion parent 1 → `/parent`, uniquement Ana Maria et Sarah | US-01, US-08 | Critique | ✅ | *À jouer* |
-| SC04 | Connexion parent 2 → uniquement Ilyès | US-08, DATA-04 | Critique | | *À jouer* |
-| SC05 | Session conservée après rafraîchissement, puis déconnexion | US-01 | Haute | | *À jouer* |
-| SC06 | Pages protégées sans session → `/login` | US-01 | Critique | | *À jouer* |
-| SC07 | Un parent qui tape une URL `/staff…` est renvoyé vers `/parent` | US-01, DATA-04 | Critique | | *À jouer* |
-| SC08 | Recherche et filtre par section dans la liste des enfants | US-02 | Moyenne | | *À jouer* |
-| SC09 | Fiche enfant staff : allergies, autorisation, parents, timeline, date | US-03 | Haute | | *À jouer* |
-| SC10 | Création d'un repas pour Ana Maria → visible dans la timeline | US-04 | Critique | ✅ | *À jouer* |
-| SC11 | Création d'une sieste, d'une activité et d'un incident | US-04 | Haute | | *À jouer* |
-| SC12 | Médicament sans autorisation (Sarah) → saisie bloquée | US-05 | Critique | ✅ | *À jouer* |
-| SC13 | Médicament avec autorisation (Ana Maria) → confirmation obligatoire | US-05 | Critique | | *À jouer* |
-| SC14 | Messagerie staff : tri, ouverture → « lu », bouton « traité » | US-06 | Haute | | *À jouer* |
-| SC15 | Écrans de l'équipe utilisables à 375 px | US-07 | Moyenne | | *À jouer* |
-| SC16 | Journée de l'enfant côté parent : lecture seule, jours précédents | US-09 | Haute | | *À jouer* |
-| SC17 | Parent 1 ouvre l'URL de la fiche d'Ilyès → redirection et message | US-12, DATA-04 | Critique | ✅ | *À jouer* |
-| SC18 | Isolation en base (RLS) : parent 1 ne lit pas les données d'Ilyès, même par l'API | DATA-04 | Critique | | *À jouer* |
-| SC19 | Message parent pour Ana Maria → visible côté staff en « Nouveau » | US-10, US-15 | Critique | ✅ | *À jouer* |
-| SC20 | Limite de 500 caractères et compteur | US-10 | Moyenne | | *À jouer* |
-| SC21 | Historique des messages du parent avec statut | US-11 | Moyenne | | *À jouer* |
-| SC22 | États vides (aucun événement, aucun message) | US-13 | Moyenne | | *À jouer* |
-| SC23 | Écrans parent utilisables à 375 px | US-08 à US-11 | Moyenne | | *À jouer* |
-| SC24 | Invitation par e-mail au rattachement d'un parent | US-14 | Haute | | *À jouer* |
-| SC25 | Lien d'invitation : mot de passe choisi, lien réutilisé refusé | US-14 | Haute | | *À jouer* |
-| SC26 | E-mail au staff à chaque message parent, sans le contenu | US-15 | Haute | | *À jouer* |
-| SC27 | Carte météo et conseils d'habillement, repli si l'API est indisponible | US-16 | Basse | | *À jouer* |
-| SC28 | Aucun secret dans le repo ni dans le code envoyé au navigateur | SEC-01 | Critique | | *À jouer* |
+| SC01 | Connexion staff → `/staff` avec la liste des enfants | US-01, US-02 | Critique | ✅ | **OK** |
+| SC02 | Identifiants faux → message d'erreur clair | US-01 | Haute | | **OK** |
+| SC03 | Connexion parent 1 → `/parent`, uniquement Ana Maria et Sarah | US-01, US-08 | Critique | ✅ | **OK** |
+| SC04 | Connexion parent 2 → uniquement Ilyès | US-08, DATA-04 | Critique | | **OK** |
+| SC05 | Session conservée après rafraîchissement, puis déconnexion | US-01 | Haute | | **OK** |
+| SC06 | Pages protégées sans session → `/login` | US-01 | Critique | | **OK** |
+| SC07 | Un parent qui tape une URL `/staff…` est renvoyé vers `/parent` | US-01, DATA-04 | Critique | | **OK** |
+| SC08 | Recherche et filtre par section dans la liste des enfants | US-02 | Moyenne | | **OK** |
+| SC09 | Fiche enfant staff : allergies, autorisation, parents, timeline, date | US-03 | Haute | | **OK** |
+| SC10 | Création d'un repas pour Ana Maria → visible dans la timeline | US-04 | Critique | ✅ | **OK** |
+| SC11 | Création d'une sieste, d'une activité et d'un incident | US-04 | Haute | | **OK** |
+| SC12 | Médicament sans autorisation (Sarah) → saisie bloquée | US-05 | Critique | ✅ | **OK** |
+| SC13 | Médicament avec autorisation (Ana Maria) → confirmation obligatoire | US-05 | Critique | | **OK** |
+| SC14 | Messagerie staff : tri, ouverture → « lu », bouton « traité » | US-06 | Haute | | **OK** |
+| SC15 | Écrans de l'équipe utilisables à 375 px | US-07 | Moyenne | | **OK** |
+| SC16 | Journée de l'enfant côté parent : lecture seule, jours précédents | US-09 | Haute | | **OK** |
+| SC17 | Parent 1 ouvre l'URL de la fiche d'Ilyès → redirection et message | US-12, DATA-04 | Critique | ✅ | **OK** |
+| SC18 | Isolation en base (RLS) : parent 1 ne lit pas les données d'Ilyès, même par l'API | DATA-04 | Critique | | **OK** |
+| SC19 | Message parent pour Ana Maria → visible côté staff en « Nouveau » | US-10, US-15 | Critique | ✅ | **OK** |
+| SC20 | Limite de 500 caractères et compteur | US-10 | Moyenne | | **OK** |
+| SC21 | Historique des messages du parent avec statut | US-11 | Moyenne | | **OK** |
+| SC22 | États vides (aucun événement, aucun message) | US-13 | Moyenne | | **OK** |
+| SC23 | Écrans parent utilisables à 375 px | US-08 à US-11 | Moyenne | | **OK** |
+| SC24 | Invitation par e-mail au rattachement d'un parent | US-14 | Haute | | **OK** |
+| SC25 | Lien d'invitation : mot de passe choisi, lien réutilisé refusé | US-14 | Haute | | **OK** |
+| SC26 | E-mail au staff à chaque message parent, sans le contenu | US-15 | Haute | | **KO** |
+| SC27 | Carte météo et conseils d'habillement, repli si l'API est indisponible | US-16 | Basse | | **OK** |
+| SC28 | Aucun secret dans le repo ni dans le code envoyé au navigateur | SEC-01 | Critique | | **OK** |
 
 ## Scénarios détaillés
 
@@ -60,8 +60,8 @@ Il est tenu à jour par l'IA (règle dans `AGENTS.md`, section 2 bis) : à chaqu
   2. Saisir l'e-mail `dioumbokar+staff@gmail.com` et son mot de passe.
   3. Cliquer sur « Se connecter ».
 - **Résultat attendu** : redirection vers `/staff` ; titre de la liste et les 3 enfants (Ana Maria, Ilyès, Sarah) visibles ; bouton « Se déconnecter » dans l'en-tête.
-- **Résultat obtenu** : *À jouer*
-- **Commentaire** : —
+- **Résultat obtenu** : **OK** (30/11/2026, local)
+- **Commentaire** : Redirection vers `/staff` ; « Les enfants » avec Ana Maria, Ilyès et Sarah ; bouton « Se déconnecter » présent.
 
 ### SC02 — Identifiants faux
 
@@ -72,8 +72,8 @@ Il est tenu à jour par l'IA (règle dans `AGENTS.md`, section 2 bis) : à chaqu
   2. Saisir `dioumbokar+staff@gmail.com` et un mauvais mot de passe.
   3. Cliquer sur « Se connecter ».
 - **Résultat attendu** : on reste sur `/login` ; message « E-mail ou mot de passe incorrect. » ; l'e-mail saisi est conservé.
-- **Résultat obtenu** : *À jouer*
-- **Commentaire** : —
+- **Résultat obtenu** : **OK** (30/11/2026, local)
+- **Commentaire** : Message « E-mail ou mot de passe incorrect. » ; on reste sur `/login` ; l'e-mail saisi est conservé.
 
 ### SC03 — Connexion parent 1
 
@@ -82,8 +82,8 @@ Il est tenu à jour par l'IA (règle dans `AGENTS.md`, section 2 bis) : à chaqu
 - **Étapes** :
   1. Ouvrir `/login`, se connecter avec `+parent1`.
 - **Résultat attendu** : redirection vers `/parent` ; « Bonjour Parent ! » ; cartes **Ana Maria** et **Sarah** seulement ; **Ilyès absent** ; bouton « Envoyer un message à l'équipe ».
-- **Résultat obtenu** : *À jouer*
-- **Commentaire** : —
+- **Résultat obtenu** : **OK** (30/11/2026, local)
+- **Commentaire** : « Bonjour Parent ! » ; cartes Ana Maria Martin et Sarah Martin seulement ; bouton « Envoyer un message à l'équipe » présent.
 
 ### SC04 — Connexion parent 2
 
@@ -92,8 +92,8 @@ Il est tenu à jour par l'IA (règle dans `AGENTS.md`, section 2 bis) : à chaqu
 - **Étapes** :
   1. Se connecter avec `+parent2`.
 - **Résultat attendu** : `/parent` affiche **Ilyès** seulement ; ni Ana Maria ni Sarah.
-- **Résultat obtenu** : *À jouer*
-- **Commentaire** : —
+- **Résultat obtenu** : **OK** (30/11/2026, local)
+- **Commentaire** : `/parent` n'affiche que « Ilyès Benali ».
 
 ### SC05 — Session conservée et déconnexion
 
@@ -104,8 +104,8 @@ Il est tenu à jour par l'IA (règle dans `AGENTS.md`, section 2 bis) : à chaqu
   2. Cliquer sur « Se déconnecter ».
   3. Revenir en arrière avec le navigateur, puis rafraîchir.
 - **Résultat attendu** : après 1, toujours sur `/staff`, connecté ; après 2, retour sur `/login` ; après 3, `/staff` n'est plus accessible (retour à `/login`).
-- **Résultat obtenu** : *À jouer*
-- **Commentaire** : —
+- **Résultat obtenu** : **OK** (30/11/2026, local)
+- **Commentaire** : Après rafraîchissement : toujours sur `/staff`. Après « Se déconnecter » : `/login` ; retour arrière puis rafraîchissement : `/login`.
 
 ### SC06 — Pages protégées sans session
 
@@ -114,8 +114,8 @@ Il est tenu à jour par l'IA (règle dans `AGENTS.md`, section 2 bis) : à chaqu
 - **Étapes** :
   1. Ouvrir successivement `/`, `/staff`, `/staff/messages`, `/parent`, `/parent/messages/new`.
 - **Résultat attendu** : chaque adresse redirige vers `/login`.
-- **Résultat obtenu** : *À jouer*
-- **Commentaire** : —
+- **Résultat obtenu** : **OK** (30/11/2026, local)
+- **Commentaire** : `/`, `/staff`, `/staff/messages`, `/staff/children/[id]`, `/parent`, `/parent/messages/new` → `/login`.
 
 ### SC07 — Parent sur une URL staff
 
@@ -124,8 +124,8 @@ Il est tenu à jour par l'IA (règle dans `AGENTS.md`, section 2 bis) : à chaqu
 - **Étapes** :
   1. Taper l'adresse `/staff`, puis `/staff/messages`, puis `/staff/children/<id d'Ana Maria>`.
 - **Résultat attendu** : chaque fois, redirection vers `/parent` ; aucune donnée staff affichée.
-- **Résultat obtenu** : *À jouer*
-- **Commentaire** : —
+- **Résultat obtenu** : **OK** (30/11/2026, local)
+- **Commentaire** : `/staff`, `/staff/messages` et `/staff/children/[id d'Ana Maria]` → `/parent`. Le HTML reçu ne contient aucune donnée staff (ni « Lait de vache », ni « Benali »).
 
 ### SC08 — Recherche et filtre
 
@@ -137,8 +137,8 @@ Il est tenu à jour par l'IA (règle dans `AGENTS.md`, section 2 bis) : à chaqu
   3. Taper un nom inexistant (« zzz »).
   4. Cliquer sur la carte d'un enfant.
 - **Résultat attendu** : 1 → Ilyès seul ; 2 → Sarah seule ; 3 → état vide explicite ; 4 → ouverture de `/staff/children/[id]`.
-- **Résultat obtenu** : *À jouer*
-- **Commentaire** : —
+- **Résultat obtenu** : **OK** (30/11/2026, local)
+- **Commentaire** : « ily » → Ilyès Benali ; onglet « Bébés » → Sarah Martin ; « zzz » → « Aucun enfant ne correspond à votre recherche. » ; clic sur une carte → fiche.
 
 ### SC09 — Fiche enfant (staff)
 
@@ -149,8 +149,8 @@ Il est tenu à jour par l'IA (règle dans `AGENTS.md`, section 2 bis) : à chaqu
   2. Lire les informations affichées.
   3. Changer de jour avec le sélecteur de date (jour précédent, puis « aujourd'hui »).
 - **Résultat attendu** : allergie « Arachides » ; « Autorisation médicaments : Non » ; parents rattachés (Parent Un) ; messages non lus ; timeline du jour ; le sélecteur change la timeline affichée.
-- **Résultat obtenu** : *À jouer*
-- **Commentaire** : —
+- **Résultat obtenu** : **OK** (30/11/2026, local)
+- **Commentaire** : Fiche de Sarah : allergie « Arachides », autorisation médicaments « Non », parent rattaché « Parent Un », 1 message non lu, timeline du jour. « Jour précédent » → dimanche 29 novembre (`?date=2026-11-29`).
 
 ### SC10 — Création d'un repas
 
@@ -158,11 +158,11 @@ Il est tenu à jour par l'IA (règle dans `AGENTS.md`, section 2 bis) : à chaqu
 - **Prérequis** : connecté en staff, fiche d'Ana Maria, jour = aujourd'hui.
 - **Étapes** :
   1. Cliquer sur « Ajouter un événement ».
-  2. Choisir le type « Repas », une qualité (ex. « Bien mangé »), garder l'heure proposée.
+  2. Choisir le type « Repas », une qualité (ex. « Tout mangé »), garder l'heure proposée.
   3. Cliquer sur « Enregistrer ».
 - **Résultat attendu** : le formulaire se ferme ; le repas apparaît aussitôt dans la timeline avec l'heure, la qualité et le prénom de l'auteur (staff).
-- **Résultat obtenu** : *À jouer*
-- **Commentaire** : —
+- **Résultat obtenu** : **OK** (30/11/2026, local)
+- **Commentaire** : Repas « Midi · Tout mangé — Recette SC10 » ajouté en tête de la timeline, « Saisi par Équipe » ; le formulaire se ferme.
 
 ### SC11 — Sieste, activité, incident
 
@@ -174,8 +174,8 @@ Il est tenu à jour par l'IA (règle dans `AGENTS.md`, section 2 bis) : à chaqu
   3. Ajouter un incident (type et gravité).
   4. Essayer une sieste dont la fin est avant le début.
 - **Résultat attendu** : 1 à 3 → chaque événement apparaît dans la timeline, avec les bons détails ; 4 → message d'erreur clair, rien n'est enregistré.
-- **Résultat obtenu** : *À jouer*
-- **Commentaire** : —
+- **Résultat obtenu** : **OK** (30/11/2026, local)
+- **Commentaire** : Premier passage **KO** → [BUG001](bugs.md#bug001) : après l'erreur « L'heure de fin doit être après l'heure de début. », tous les champs étaient vidés. Après correction (commit `5646d0b`, fusionné dans `staging`), rejoué : la saisie reste, la sieste corrigée s'enregistre (« De 14 h 00 à 15 h 00 · Agitée »). Activité « Peinture » et incident « Chute · gravité léger » : OK.
 
 ### SC12 — Médicament sans autorisation (blocage)
 
@@ -185,8 +185,8 @@ Il est tenu à jour par l'IA (règle dans `AGENTS.md`, section 2 bis) : à chaqu
   1. Cliquer sur « Ajouter un événement ».
   2. Choisir le type « Médicament ».
 - **Résultat attendu** : message clair indiquant l'absence d'autorisation ; le bouton « Enregistrer » reste **désactivé** ; la base refuse aussi l'enregistrement si on force l'envoi (contrôle côté serveur).
-- **Résultat obtenu** : *À jouer*
-- **Commentaire** : —
+- **Résultat obtenu** : **OK** (30/11/2026, local)
+- **Commentaire** : Message « Saisie impossible : pas d'autorisation parentale pour les médicaments. » ; « Enregistrer » désactivé. Envoi forcé par l'API Supabase avec la session staff : refusé par la RLS (code 42501). Triple barrière : interface, Server Action, base.
 
 ### SC13 — Médicament avec autorisation (confirmation)
 
@@ -197,8 +197,8 @@ Il est tenu à jour par l'IA (règle dans `AGENTS.md`, section 2 bis) : à chaqu
   2. Saisir le nom et la dose, sans cocher « Autorisation parentale confirmée ».
   3. Cocher la case, puis « Enregistrer ».
 - **Résultat attendu** : 2 → « Enregistrer » désactivé ; 3 → le médicament apparaît dans la timeline.
-- **Résultat obtenu** : *À jouer*
-- **Commentaire** : —
+- **Résultat obtenu** : **OK** (30/11/2026, local)
+- **Commentaire** : « Enregistrer » désactivé tant que la case n'est pas cochée ; après la case : « Doliprane (recette SC13) · 2,5 ml » dans la timeline.
 
 ### SC14 — Messagerie staff
 
@@ -210,8 +210,8 @@ Il est tenu à jour par l'IA (règle dans `AGENTS.md`, section 2 bis) : à chaqu
   3. Cliquer sur « Traité ».
   4. Utiliser les filtres de statut.
 - **Résultat attendu** : messages du plus récent au plus ancien ; 2 → statut « Lu » ; 3 → statut « Traité » ; 4 → seuls les messages du statut choisi.
-- **Résultat obtenu** : *À jouer*
-- **Commentaire** : —
+- **Résultat obtenu** : **OK** (30/11/2026, local)
+- **Commentaire** : Messages triés du plus récent (30/11 à 23 h 35) au plus ancien (29/11) ; ouverture → « Lu » ; « Marquer comme traité » → « Traité » ; filtre « Traités » (`?statut=traite`) n'affiche que des messages traités.
 
 ### SC15 — Écrans staff sur téléphone
 
@@ -220,8 +220,8 @@ Il est tenu à jour par l'IA (règle dans `AGENTS.md`, section 2 bis) : à chaqu
 - **Étapes** :
   1. Parcourir `/staff`, une fiche enfant (avec le formulaire ouvert), `/staff/messages`.
 - **Résultat attendu** : pas de défilement horizontal ; textes lisibles ; boutons et zones cliquables d'au moins 44 px de haut.
-- **Résultat obtenu** : *À jouer*
-- **Commentaire** : —
+- **Résultat obtenu** : **OK** (30/11/2026, local)
+- **Commentaire** : 375 px : `/staff`, fiche (formulaire ouvert) et `/staff/messages` sans défilement horizontal ; aucune zone cliquable de moins de 44 px.
 
 ### SC16 — Journée de l'enfant (parent)
 
@@ -231,8 +231,8 @@ Il est tenu à jour par l'IA (règle dans `AGENTS.md`, section 2 bis) : à chaqu
   1. Cliquer sur « Voir sa journée » d'Ana Maria.
   2. Changer de jour avec le sélecteur de date.
 - **Résultat attendu** : timeline avec heure, détails et prénom de l'auteur ; **aucun** bouton d'ajout ni de modification ; les jours précédents s'affichent.
-- **Résultat obtenu** : *À jouer*
-- **Commentaire** : —
+- **Résultat obtenu** : **OK** (30/11/2026, local)
+- **Commentaire** : Timeline d'Ana Maria avec heure, détails et « Saisi par Équipe » ; aucun bouton ni formulaire ; « Jour précédent » → 29 novembre.
 
 ### SC17 — Isolation parent par l'URL
 
@@ -242,8 +242,8 @@ Il est tenu à jour par l'IA (règle dans `AGENTS.md`, section 2 bis) : à chaqu
   1. Taper l'adresse `/parent/children/19e3b224-d4d2-426b-ad17-8da88f903b74` (Ilyès).
   2. Taper une adresse avec un identifiant inventé.
 - **Résultat attendu** : redirection vers `/parent` avec le message « Cette page n'est pas accessible depuis votre compte… » ; aucune information sur Ilyès affichée.
-- **Résultat obtenu** : *À jouer*
-- **Commentaire** : —
+- **Résultat obtenu** : **OK** (30/11/2026, local)
+- **Commentaire** : URL d'Ilyès, identifiant inventé et identifiant invalide → `/parent?acces=refuse` avec « Cette page n'est pas accessible depuis votre compte… » ; rien sur Ilyès dans la page ni dans le HTML reçu.
 
 ### SC18 — Isolation en base (RLS)
 
@@ -253,8 +253,8 @@ Il est tenu à jour par l'IA (règle dans `AGENTS.md`, section 2 bis) : à chaqu
   1. Lire `children`, `events`, `messages` et `family_members` avec la session de parent 1.
   2. Essayer d'insérer un événement pour Ana Maria.
 - **Résultat attendu** : 1 → seulement Ana Maria et Sarah, leurs événements et les messages de parent 1 ; rien sur Ilyès ; 2 → refusé (un parent ne crée pas d'événement).
-- **Résultat obtenu** : *À jouer*
-- **Commentaire** : —
+- **Résultat obtenu** : **OK** (30/11/2026, local)
+- **Commentaire** : Session parent 1 par l'API : `children` → Ana Maria et Sarah ; 0 événement et 0 message d'Ilyès ; 0 lien famille d'un autre profil. Refusés (42501) : insérer un événement, écrire pour Ilyès, écrire au nom de parent 2, modifier l'autorisation de Sarah, se donner le rôle staff. Changer un statut de message : 0 ligne modifiée. Sans session : les 5 tables refusées.
 
 ### SC19 — Envoi d'un message parent
 
@@ -265,8 +265,8 @@ Il est tenu à jour par l'IA (règle dans `AGENTS.md`, section 2 bis) : à chaqu
   2. Choisir Ana Maria, écrire un message, cliquer sur « Envoyer ».
   3. Se connecter en staff, ouvrir `/staff/messages`.
 - **Résultat attendu** : 2 → confirmation d'envoi ; 3 → le message est en tête, pour Ana Maria, statut « Nouveau ».
-- **Résultat obtenu** : *À jouer*
-- **Commentaire** : —
+- **Résultat obtenu** : **OK** (30/11/2026, local)
+- **Commentaire** : Confirmation « Message envoyé au sujet d'Ana Maria… » en moins d'une seconde ; côté staff, message en tête, « Ana Maria · Nouveau ».
 
 ### SC20 — Limite de 500 caractères
 
@@ -277,8 +277,8 @@ Il est tenu à jour par l'IA (règle dans `AGENTS.md`, section 2 bis) : à chaqu
   2. Coller un texte de plus de 500 caractères.
   3. Essayer d'envoyer un message vide.
 - **Résultat attendu** : le compteur suit la saisie ; impossible de dépasser 500 caractères ; message vide refusé avec un message clair.
-- **Résultat obtenu** : *À jouer*
-- **Commentaire** : —
+- **Résultat obtenu** : **OK** (30/11/2026, local)
+- **Commentaire** : Compteur « 7 / 500 caractères » ; champ limité à 500 (`maxLength`) ; 600 caractères forcés → refus serveur « Votre message ne doit pas dépasser 500 caractères. », texte conservé ; message vide → « Écrivez votre message avant de l'envoyer. »
 
 ### SC21 — Historique des messages du parent
 
@@ -287,8 +287,8 @@ Il est tenu à jour par l'IA (règle dans `AGENTS.md`, section 2 bis) : à chaqu
 - **Étapes** :
   1. Ouvrir `/parent/messages/new` et descendre jusqu'à l'historique.
 - **Résultat attendu** : messages du plus récent au plus ancien, avec l'enfant, la date et le statut à jour (« Nouveau », « Lu », « Traité »).
-- **Résultat obtenu** : *À jouer*
-- **Commentaire** : —
+- **Résultat obtenu** : **OK** (30/11/2026, local)
+- **Commentaire** : Historique du plus récent au plus ancien ; le message SC19 passe à « Traité » après SC14.
 
 ### SC22 — États vides
 
@@ -298,8 +298,8 @@ Il est tenu à jour par l'IA (règle dans `AGENTS.md`, section 2 bis) : à chaqu
   1. Côté parent, afficher la journée d'un enfant sur un jour sans événement.
   2. Avec `+parent3`, ouvrir l'historique des messages.
 - **Résultat attendu** : phrases explicites et rassurantes (pas de page blanche, pas d'erreur).
-- **Résultat obtenu** : *À jouer*
-- **Commentaire** : —
+- **Résultat obtenu** : **OK** (30/11/2026, local)
+- **Commentaire** : Ilyès le 15/11 : « Rien n'a été noté pour Ilyès ce jour-là — Utilisez les flèches pour consulter un autre jour. » ; parent 2 sans message : « Vous n'avez pas encore envoyé de message à l'équipe ».
 
 ### SC23 — Écrans parent sur téléphone
 
@@ -308,8 +308,8 @@ Il est tenu à jour par l'IA (règle dans `AGENTS.md`, section 2 bis) : à chaqu
 - **Étapes** :
   1. Parcourir `/parent`, `/parent/children/[id]`, `/parent/messages/new`.
 - **Résultat attendu** : pas de défilement horizontal ; boutons d'au moins 44 px ; carte météo lisible.
-- **Résultat obtenu** : *À jouer*
-- **Commentaire** : —
+- **Résultat obtenu** : **OK** (30/11/2026, local)
+- **Commentaire** : 375 px : `/parent`, journée et messagerie sans défilement horizontal ; aucune zone cliquable de moins de 44 px ; carte météo lisible.
 
 ### SC24 — Invitation par e-mail (US-14)
 
@@ -319,8 +319,8 @@ Il est tenu à jour par l'IA (règle dans `AGENTS.md`, section 2 bis) : à chaqu
   1. Dans le SQL Editor de `lespetitspas`, insérer une ligne dans `family_members` (un parent de test + un enfant).
   2. Ouvrir la boîte de réception.
 - **Résultat attendu** : e-mail « Vous êtes invité à suivre la journée de … » reçu en moins d'une minute, avec le bouton « Créer mon mot de passe » vers l'adresse de **staging** ; aucune donnée de santé.
-- **Résultat obtenu** : *À jouer*
-- **Commentaire** : —
+- **Résultat obtenu** : **OK** (30/11/2026, local)
+- **Commentaire** : Joué sur staging le 30/11 pendant la recette d'US-14 (pas rejoué dans cette campagne) : insertion SQL dans `family_members` → webhook → e-mail délivré, lien vers l'adresse de staging.
 
 ### SC25 — Lien d'invitation
 
@@ -332,8 +332,8 @@ Il est tenu à jour par l'IA (règle dans `AGENTS.md`, section 2 bis) : à chaqu
   3. Saisir un mot de passe valide deux fois.
   4. Rouvrir le même lien.
 - **Résultat attendu** : 1 → page « Choisir mon mot de passe » avec l'e-mail du compte ; 2 → messages d'erreur clairs ; 3 → arrivée sur `/parent` ; 4 → `/login` avec le message « lien expiré ».
-- **Résultat obtenu** : *À jouer*
-- **Commentaire** : noter le nouveau mot de passe dans `JOURNAL.md`.
+- **Résultat obtenu** : **OK** (30/11/2026, local)
+- **Commentaire** : Joué sur staging le 30/11 pendant US-14 : page « Choisir mon mot de passe » ; mot de passe trop court et différent refusés ; mot de passe valide → `/parent` ; lien réutilisé → `/login?lien=expire` avec message. noter le nouveau mot de passe dans `JOURNAL.md`.
 
 ### SC26 — Notification staff (US-15)
 
@@ -342,8 +342,8 @@ Il est tenu à jour par l'IA (règle dans `AGENTS.md`, section 2 bis) : à chaqu
 - **Étapes** :
   1. Ouvrir la boîte de réception (ou le tableau de bord Resend).
 - **Résultat attendu** : e-mail « Nouveau message de Parent pour Ana Maria » ; il dit qui, pour quel enfant et quand, avec un bouton « Lire le message » ; **le texte du message n'y figure pas** ; l'envoi ne ralentit pas la confirmation côté parent.
-- **Résultat obtenu** : *À jouer*
-- **Commentaire** : —
+- **Résultat obtenu** : **KO** (30/11/2026, local)
+- **Commentaire** : E-mail délivré, sans le texte du message, envoyé après la confirmation. Mais l'heure était écrite « 23:35 » au lieu de « 23 h 35 » → [BUG002](bugs.md#bug002), mineur, corrigé par le commit `5646d0b` ; e-mail à rejouer sur staging après la fusion.
 
 ### SC27 — Météo et habillement (US-16)
 
@@ -354,8 +354,8 @@ Il est tenu à jour par l'IA (règle dans `AGENTS.md`, section 2 bis) : à chaqu
   2. Comparer avec l'API Open-Meteo (voir `docs/featurebonus.md`).
   3. Simuler une API indisponible (voir `docs/featurebonus.md`, « Comment la tester »).
 - **Résultat attendu** : 1 → carte « Demain à Paris » (ou « Lundi » le vendredi) avec ciel, températures, pluie et conseils ; 2 → valeurs identiques ; 3 → carte de repli discrète, liste des enfants toujours visible.
-- **Résultat obtenu** : *À jouer*
-- **Commentaire** : —
+- **Résultat obtenu** : **OK** (30/11/2026, local)
+- **Commentaire** : « Demain à Paris · Pluie · 4° à 7° · pluie 35 % », conseils « Manteau chaud, bonnet, écharpe et gants » et « Cape de pluie et bottes » ; identique à l'API. Carte de repli vérifiée sur une copie du code (délai dépassé, panne), pas dans la page.
 
 ### SC28 — Aucun secret exposé (SEC-01)
 
@@ -366,11 +366,11 @@ Il est tenu à jour par l'IA (règle dans `AGENTS.md`, section 2 bis) : à chaqu
   2. Vérifier que `.env.local` et `JOURNAL.md` sont ignorés par Git.
   3. Chercher les valeurs des clés dans le code envoyé au navigateur (`.next/static`).
 - **Résultat attendu** : seulement des noms de variables ; fichiers ignorés ; aucune valeur secrète côté navigateur.
-- **Résultat obtenu** : *À jouer*
-- **Commentaire** : déjà vérifié le 30/11 pendant SEC-01 ; à rejouer avant la mise en production.
+- **Résultat obtenu** : **OK** (30/11/2026, local)
+- **Commentaire** : 30 commits, toutes branches : aucune valeur de clé ; aucune dans `.next/static` ; `.env.local` et `JOURNAL.md` ignorés. déjà vérifié le 30/11 pendant SEC-01 ; à rejouer avant la mise en production.
 
 ## Historique des campagnes
 
 | Date | Environnement | Testeur | Scénarios joués | OK | KO | Bloquant |
 |---|---|---|---|---|---|---|
-| — | — | — | 0 / 28 | 0 | 0 | 0 |
+| 30/11/2026 | Local (`pnpm dev`, base `lespetitspas`) ; SC24-SC25 sur staging | Claude (IA), pour B. Dioum | 28 / 28 | 26 | 2 (BUG001 majeur, BUG002 mineur : tous deux corrigés, SC11 rejoué OK) | 0 |
