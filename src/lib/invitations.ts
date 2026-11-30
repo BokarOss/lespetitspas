@@ -14,10 +14,14 @@ export type InvitationResult =
 export async function sendParentInvitation(profileId: string, childId: string): Promise<InvitationResult> {
   const admin = createAdminClient();
 
-  const [{ data: parent }, { data: child }] = await Promise.all([
+  const [{ data: parent, error: parentError }, { data: child, error: childError }] = await Promise.all([
     admin.from("profiles").select("email, first_name, role").eq("id", profileId).maybeSingle(),
     admin.from("children").select("first_name").eq("id", childId).maybeSingle(),
   ]);
+
+  // Erreur de lecture (clé, droits…) : on la remonte telle quelle, sans valeur secrète.
+  const readError = parentError ?? childError;
+  if (readError) return { ok: false, status: 500, error: `Lecture Supabase impossible : ${readError.message}` };
 
   if (!parent?.email || !child) return { ok: false, status: 404, error: "Parent ou enfant introuvable" };
   if (parent.role !== "parent") return { ok: false, status: 422, error: "Ce profil n'est pas un parent" };
