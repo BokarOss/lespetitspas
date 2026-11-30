@@ -31,6 +31,16 @@ Documents de référence, à lire avant toute fonctionnalité :
 
 Ne modifie jamais les colonnes ID, User Story ou Critères d'acceptation d'une ligne existante sans l'accord explicite de l'utilisateur : ce sont des décisions produit.
 
+## 2 bis. Cahier de recette : règle de mise à jour (obligatoire)
+
+`docs/recette/cahierrecette.md` liste les scénarios de recette (SC01, SC02…) avec, pour chacun : objectif, prérequis, étapes, résultat attendu, résultat obtenu, commentaire.
+
+1. **À chaque scénario joué**, ou **dès qu'un comportement de l'application change**, mets à jour `docs/recette/cahierrecette.md` : colonne « Résultat obtenu » de la synthèse et fiche détaillée (**OK**, **KO** ou **Bloquant**), commentaire, et capture d'écran si KO (dans `docs/recette/captures/`).
+2. Un scénario KO renvoie vers le bug correspondant de `docs/recette/bugs.md`.
+3. Ajoute une ligne à « Historique des campagnes » à la fin de chaque campagne (date, environnement, nombre de scénarios OK / KO / Bloquant).
+4. Ne supprime ni ne réécris un scénario sans l'accord de l'utilisateur : c'est lui qui garde la main sur les scénarios. Tu peux en proposer de nouveaux.
+5. Puis propose le commit : `git add docs/recette/ && git commit -m "docs: maj cahier de recette"`.
+
 ## 3. Stack
 
 - **Next.js 16** (App Router, dossier `src/`, TypeScript, Turbopack) : voir le bloc « This is NOT the Next.js you know » en bas de ce fichier.

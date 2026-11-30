@@ -76,7 +76,7 @@
 
 | ID | User Story | Entité | Critères d'acceptation | Statut | Contraintes / Dépendances | Description technique |
 |---|---|---|---|---|---|---|
-| QA-01 | En tant que chef de projet, je veux un cahier de recette afin de savoir quoi tester et ce qui passe. | — | `docs/recette/cahierrecette.md` : scénarios numérotés, étapes, résultat attendu et résultat obtenu ; tenu à jour par l'IA. | À faire | Phases 5 à 7 | Règle ajoutée dans `AGENTS.md`. |
+| QA-01 | En tant que chef de projet, je veux un cahier de recette afin de savoir quoi tester et ce qui passe. | — | `docs/recette/cahierrecette.md` : scénarios numérotés, étapes, résultat attendu et résultat obtenu ; tenu à jour par l'IA. | En cours | Phases 5 à 7 | Règle ajoutée dans `AGENTS.md`. |
 | QA-02 | En tant que chef de projet, je veux un tableau de bugs afin de suivre les anomalies jusqu'à leur correction. | — | `docs/recette/bugs.md` : page concernée, sévérité (dont « bloquant »), statut ; tenu à jour par l'IA. | À faire | QA-01 | Règle ajoutée dans `AGENTS.md`. |
 | QA-03 | En tant que développeur, je veux des tests Playwright sur les parcours critiques afin de vérifier automatiquement que rien ne casse. | — | `playwright.config.ts` (webServer `pnpm dev`, `http://localhost:3000`) ; tests dans `tests/` sur les 7 routes et les comptes de test ; `pnpm exec playwright test` passe. | À faire | QA-01, DATA-05 | `pnpm create playwright` ; workflow `.github/workflows/playwright.yml`. |
 | QA-04 | En tant que chef de projet, je veux un PV de recette afin de décider Go, Go conditionnel ou NoGo. | — | PV argumenté à partir du cahier de recette, des bugs et des tests ; aucun bug bloquant ni faille de sécurité ouverts pour un Go. | À faire | QA-01 à QA-03 | Fichier dans `docs/recette/`. |
