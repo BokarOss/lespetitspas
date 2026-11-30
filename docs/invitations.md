@@ -46,7 +46,11 @@ Supabase > projet > **Database** > **Webhooks** > **Create a new hook** :
 - URL : `https://<domaine de l'application>/api/invitations`
 - HTTP Headers : `Authorization` = `Bearer <INVITATION_WEBHOOK_SECRET>`
 
-L'URL doit être publique : un déploiement protégé par l'authentification Vercel répond 401 au webhook.
+L'URL doit être joignable par Supabase. Les déploiements Preview (staging) sont protégés par l'authentification Vercel et répondent 401 : on ajoute alors un troisième en-tête `x-vercel-protection-bypass` = clé créée dans Vercel > Settings > Deployment Protection > Protection Bypass for Automation. Timeout du webhook : 10000 ms (le premier appel réveille la fonction Vercel).
+
+Webhook en place sur le projet test (30/11) : URL de staging, testé de bout en bout (INSERT dans `family_members` → e-mail reçu en quelques secondes). À recréer sur `lespetitspas-prod` avec l'URL de production après la fusion dans `main`, ainsi que le script `08-service-role-emails.sql`.
+
+Diagnostic : `select created, status_code, left(content::text, 300), error_msg from net._http_response order by created desc limit 5;`
 
 ## Tester sans webhook
 
