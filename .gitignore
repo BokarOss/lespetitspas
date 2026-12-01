@@ -42,3 +42,11 @@ next-env.d.ts
 
 # carnet local (mots de passe de test) : ne jamais publier
 JOURNAL.md
+
+# Playwright
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/

@@ -21,12 +21,12 @@ Il est tenu à jour par l'IA (règle dans `AGENTS.md`, section 2 bis) : à chaqu
 | ID | Objectif | Backlog | Priorité | Auto | Résultat obtenu |
 |---|---|---|---|---|---|
 | SC01 | Connexion staff → `/staff` avec la liste des enfants | US-01, US-02 | Critique | ✅ | **OK** |
-| SC02 | Identifiants faux → message d'erreur clair | US-01 | Haute | | **OK** |
+| SC02 | Identifiants faux → message d'erreur clair | US-01 | Haute | ✅ | **OK** |
 | SC03 | Connexion parent 1 → `/parent`, uniquement Ana Maria et Sarah | US-01, US-08 | Critique | ✅ | **OK** |
 | SC04 | Connexion parent 2 → uniquement Ilyès | US-08, DATA-04 | Critique | | **OK** |
 | SC05 | Session conservée après rafraîchissement, puis déconnexion | US-01 | Haute | | **OK** |
-| SC06 | Pages protégées sans session → `/login` | US-01 | Critique | | **OK** |
-| SC07 | Un parent qui tape une URL `/staff…` est renvoyé vers `/parent` | US-01, DATA-04 | Critique | | **OK** |
+| SC06 | Pages protégées sans session → `/login` | US-01 | Critique | ✅ | **OK** |
+| SC07 | Un parent qui tape une URL `/staff…` est renvoyé vers `/parent` | US-01, DATA-04 | Critique | ✅ | **OK** |
 | SC08 | Recherche et filtre par section dans la liste des enfants | US-02 | Moyenne | | **OK** |
 | SC09 | Fiche enfant staff : allergies, autorisation, parents, timeline, date | US-03 | Haute | | **OK** |
 | SC10 | Création d'un repas pour Ana Maria → visible dans la timeline | US-04 | Critique | ✅ | **OK** |
@@ -368,6 +368,22 @@ Il est tenu à jour par l'IA (règle dans `AGENTS.md`, section 2 bis) : à chaqu
 - **Résultat attendu** : seulement des noms de variables ; fichiers ignorés ; aucune valeur secrète côté navigateur.
 - **Résultat obtenu** : **OK** (30/11/2026, local)
 - **Commentaire** : 30 commits, toutes branches : aucune valeur de clé ; aucune dans `.next/static` ; `.env.local` et `JOURNAL.md` ignorés. déjà vérifié le 30/11 pendant SEC-01 ; à rejouer avant la mise en production.
+
+## Tests automatisés (Playwright)
+
+Les scénarios critiques marqués ✅ sont rejoués automatiquement dans un vrai navigateur, en version ordinateur (Chromium) et téléphone (Pixel 7) : `pnpm exec playwright test` (Playwright démarre `pnpm dev` tout seul). Rapport : `pnpm exec playwright show-report`.
+
+| Fichier | Tests | Scénarios |
+|---|---|---|
+| `tests/auth.spec.ts` | connexion staff, connexion parent 1, mauvais mot de passe | SC01, SC03, SC02 |
+| `tests/staff-events.spec.ts` | repas pour Ana Maria, blocage médicament pour Sarah, non-régression BUG001 | SC10, SC12, BUG001 |
+| `tests/parent-isolation.spec.ts` | URL d'Ilyès refusée à parent 1, URL staff refusées, pages privées sans session | SC17, SC07, SC06 |
+| `tests/parent-messages.spec.ts` | message de parent 1 retrouvé par le staff en « Nouveau » | SC19 |
+
+| Date | Résultat | Commentaire |
+|---|---|---|
+| 01/12/2026 | 1er lancement : 14 réussis, 6 échoués | Échecs dus aux tests, pas à l'application : `getByRole("alert")` trouvait aussi l'annonceur de navigation de Next.js, et « Ana Maria » apparaissait aussi dans l'historique des messages. Sélecteurs précisés (`main`, groupe « Pour quel enfant ? »). Aucun bug ajouté. |
+| 01/12/2026 | **20 / 20 réussis** (10 tests × 2 appareils, 1,6 min) | Firefox ne démarre pas sur le poste Windows (`spawn UNKNOWN`) : projets limités à Chromium ordinateur et téléphone. |
 
 ## Historique des campagnes
 

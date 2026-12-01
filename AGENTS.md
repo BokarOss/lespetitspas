@@ -111,6 +111,8 @@ Routes de l'application :
 | Vérifier le code (lint) | `pnpm lint` |
 | Builder comme en production | `pnpm build` |
 | Ajouter un composant ShadCN | `pnpm dlx shadcn@latest add <composant>` |
+| Lancer les tests end-to-end | `pnpm exec playwright test` (démarre `pnpm dev` ; comptes `E2E_*` dans `.env.local`) |
+| Voir le rapport des tests | `pnpm exec playwright show-report` |
 
 Avant de déclarer une tâche terminée :
 
