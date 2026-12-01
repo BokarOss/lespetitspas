@@ -7,11 +7,11 @@ export const CHILDREN = {
   ilyes: { id: "19e3b224-d4d2-426b-ad17-8da88f903b74", name: "Ilyès Benali" },
 } as const;
 
-type Account = "staff" | "parent1";
+type Account = "staff" | "parent1" | "parent2";
 
 // Identifiants lus dans .env.local (jamais dans le code) : E2E_STAFF_EMAIL…
 function credentials(account: Account) {
-  const prefix = account === "staff" ? "E2E_STAFF" : "E2E_PARENT1";
+  const prefix = `E2E_${account.toUpperCase()}`;
   const email = process.env[`${prefix}_EMAIL`];
   const password = process.env[`${prefix}_PASSWORD`];
   if (!email || !password) {

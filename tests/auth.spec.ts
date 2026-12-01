@@ -22,6 +22,16 @@ test("SC03 · parent 1 se connecte et ne voit que ses deux enfants", async ({ pa
   await expect(page.getByText(CHILDREN.ilyes.name)).toHaveCount(0);
 });
 
+// SC04 — Connexion parent 2 : uniquement Ilyès.
+test("SC04 · parent 2 se connecte et ne voit qu'Ilyès", async ({ page }) => {
+  test.skip(!process.env.E2E_PARENT2_PASSWORD, "Compte parent 2 absent de .env.local");
+  await login(page, "parent2");
+
+  await expect(page.getByText(CHILDREN.ilyes.name)).toBeVisible();
+  await expect(page.getByText(CHILDREN.anaMaria.name)).toHaveCount(0);
+  await expect(page.getByText(CHILDREN.sarah.name)).toHaveCount(0);
+});
+
 // SC02 — Identifiants faux : message clair, on reste sur /login.
 test("SC02 · un mauvais mot de passe affiche un message clair", async ({ page }) => {
   await page.goto("/login");

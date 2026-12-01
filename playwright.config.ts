@@ -7,7 +7,17 @@ import { defineConfig, devices } from "@playwright/test";
 if (existsSync(".env.local")) process.loadEnvFile(".env.local");
 
 const PORT = 3000;
-const baseURL = `http://localhost:${PORT}`;
+// Par défaut : l'application locale. Avec E2E_BASE_URL (ex. l'URL de staging),
+// les mêmes tests tournent sur un déploiement Vercel. Jamais sur la production :
+// les tests créent des données à chaque exécution.
+const remote = process.env.E2E_BASE_URL;
+if (remote && /lespetitspas(-virid)?\.vercel\.app\/?$/.test(remote)) {
+  throw new Error("Les tests Playwright ne doivent jamais viser la production.");
+}
+const baseURL = remote ?? `http://localhost:${PORT}`;
+// Staging est protégé par Vercel : clé de contournement (« Protection Bypass
+// for Automation ») passée en en-tête, lue dans l'environnement, jamais écrite ici.
+const bypass = process.env.VERCEL_AUTOMATION_BYPASS_SECRET;
 
 // See https://playwright.dev/docs/test-configuration.
 export default defineConfig({
@@ -24,6 +34,7 @@ export default defineConfig({
     // Réglage 1 : l'adresse de l'application en local. Les tests écrivent
     // page.goto("/login") au lieu de répéter l'adresse complète.
     baseURL,
+    extraHTTPHeaders: remote && bypass ? { "x-vercel-protection-bypass": bypass } : undefined,
     locale: "fr-FR",
     timezoneId: "Europe/Paris",
     trace: "on-first-retry",
@@ -36,10 +47,12 @@ export default defineConfig({
   ],
   // Réglage 2 : Playwright lance lui-même `pnpm dev` avant les tests, ou
   // réutilise le serveur s'il tourne déjà sur le port 3000.
-  webServer: {
-    command: "pnpm dev",
-    url: baseURL,
-    reuseExistingServer: !process.env.CI,
-    timeout: 120_000,
-  },
+  webServer: remote
+    ? undefined
+    : {
+        command: "pnpm dev",
+        url: baseURL,
+        reuseExistingServer: !process.env.CI,
+        timeout: 120_000,
+      },
 });

@@ -47,7 +47,7 @@ Bugs ouverts : **0 bloquant, 0 majeur, 0 mineur**.
 | Comportement observé | « lundi 30 novembre à 23:35 ». |
 | Sévérité | **Mineur** : problème de présentation, l'information reste juste. |
 | Correction | L'heure utilise `formatTime()` de `src/lib/dates.ts`, comme dans l'application. |
-| Vérification | Sortie de la nouvelle mise en forme pour l'envoi du 30/11 : « lundi 30 novembre à 23 h 35 ». E-mail réel à vérifier sur staging après la fusion (SC26). |
+| Vérification | Sortie de la nouvelle mise en forme pour l'envoi du 30/11 : « lundi 30 novembre à 23 h 35 ». E-mail réel vérifié sur staging le 01/12 : « mardi 1 décembre à 11 h 18 » (SC26 OK). |
 | Statut | **Corrigé** — commit `5646d0b` (branche `fix/bug001-bug002`, fusionnée dans `staging` par `037569c`) |
 
 ## Points observés, non retenus comme bugs

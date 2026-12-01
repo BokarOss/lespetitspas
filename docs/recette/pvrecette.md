@@ -13,7 +13,7 @@ Ce document est préparé et tenu à jour par l'IA (règle dans `AGENTS.md`, sec
 | Environnements testés | Local (`pnpm dev`, base Supabase `lespetitspas`) ; staging https://lespetitspas-git-staging-letube.vercel.app pour les e-mails d'invitation (SC24, SC25) |
 | Navigateurs | Chromium ordinateur et téléphone 375 px (recette manuelle et Playwright) ; WebKit seulement pour l'exemple d'installation ; Firefox non testé (ne démarre pas sur le poste) |
 | Testeur | Claude (IA), pour B. Dioum |
-| Campagne | 28 scénarios manuels (30/11/2026) + 10 tests Playwright × 2 appareils (01/12/2026) |
+| Campagne | 28 scénarios manuels (30/11/2026) + tests Playwright : 20 / 20 en local et 22 / 22 sur staging (01/12/2026) |
 
 ## 2. Fonctionnalités couvertes
 
@@ -36,11 +36,11 @@ Ce document est préparé et tenu à jour par l'IA (règle dans `AGENTS.md`, sec
 | États vides | US-13 | SC22 | — | **OK** |
 | Écrans parent sur téléphone | US-08 à US-11 | SC23 | projet `mobile` | **OK** |
 | Invitation par e-mail et choix du mot de passe | US-14 | SC24, SC25 | — | **OK** (staging, 30/11) |
-| Notification e-mail au staff, sans le contenu du message | US-15 | SC26 | — | **OK** sur le fond ; format de l'heure corrigé (BUG002), à revérifier sur staging |
+| Notification e-mail au staff, sans le contenu du message | US-15 | SC26 | — | **OK** (BUG002 corrigé, vérifié sur staging le 01/12) |
 | Bonus : météo et conseils d'habillement | US-16 | SC27 | — | **OK** |
 | Aucun secret dans le repo ni dans le navigateur | SEC-01 | SC28 | — | **OK** |
 
-Bilan : **20 fonctionnalités sur 20 OK** ; 28 scénarios joués, 26 OK au premier passage ; 20 / 20 tests Playwright réussis.
+Bilan : **20 fonctionnalités sur 20 OK** ; 28 scénarios joués, 26 OK au premier passage puis 28 / 28 OK après correction ; tests Playwright 20 / 20 en local et 22 / 22 sur staging.
 
 ## 3. Bugs résiduels
 
@@ -57,7 +57,7 @@ Bugs bloquants ouverts : **0** · majeurs ouverts : **0** · mineurs ouverts : *
 | R1 | **Expéditeur Resend non vérifié** : avec `onboarding@resend.dev`, Resend n'envoie qu'à l'adresse du compte (erreur 403 pour les autres, constaté le 30/11). | En production, les invitations (US-14) et les notifications staff (US-15) **ne partiront pas** aux vraies adresses. | Vérifier un domaine dans Resend et changer `RESEND_FROM_EMAIL` en Production. |
 | R2 | **Base de production pas encore complète** : scripts `07` et `08` (droits `service_role` pour les e-mails) non rejoués sur `lespetitspas-prod` ; webhook `invitation-parent` pas encore créé en production ; pas de comptes ni de données de démonstration. | E-mails et démonstration impossibles en production tant que ce n'est pas fait. | Étape 5 de la phase 8 (étapes G et suivantes du Notion). |
 | R3 | **Clé `service_role` de Production invérifiable** : variable de type Secret dans Vercel, valeur non réaffichable. | Si la clé de test y avait été collée, les e-mails de production liraient la mauvaise base (échec). | Vérifier par un envoi réel après la mise en production. |
-| R4 | **BUG002 pas encore revérifié sur un vrai e-mail** (format de l'heure). | Mineur : présentation seulement. | Envoyer un message parent sur staging et lire l'e-mail. |
+| R4 | ~~BUG002 pas encore revérifié sur un vrai e-mail~~ | Levé le 01/12 : e-mail reçu sur staging au format « 11 h 18 ». | — |
 | R5 | **Tests automatiques GitHub sans secrets** : le workflow Playwright échoue tant que les 6 secrets ne sont pas ajoutés au dépôt. | Pas de contrôle automatique à chaque push. | Ajouter les secrets (Settings → Secrets and variables → Actions). |
 | R6 | **Couverture navigateur partielle** : Firefox et Safari réels non testés. | Faible : application standard (Next.js, sans API propre à un navigateur). | Tester sur un iPhone réel lors de la démonstration. |
 | R7 | **Météo placée à Paris** (`CRECHE_LOCATION`), adresse réelle de la crèche inconnue. | Prévisions approximatives si la crèche est ailleurs. | Mettre les coordonnées GPS réelles. |

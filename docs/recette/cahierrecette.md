@@ -23,7 +23,7 @@ Il est tenu à jour par l'IA (règle dans `AGENTS.md`, section 2 bis) : à chaqu
 | SC01 | Connexion staff → `/staff` avec la liste des enfants | US-01, US-02 | Critique | ✅ | **OK** |
 | SC02 | Identifiants faux → message d'erreur clair | US-01 | Haute | ✅ | **OK** |
 | SC03 | Connexion parent 1 → `/parent`, uniquement Ana Maria et Sarah | US-01, US-08 | Critique | ✅ | **OK** |
-| SC04 | Connexion parent 2 → uniquement Ilyès | US-08, DATA-04 | Critique | | **OK** |
+| SC04 | Connexion parent 2 → uniquement Ilyès | US-08, DATA-04 | Critique | ✅ | **OK** |
 | SC05 | Session conservée après rafraîchissement, puis déconnexion | US-01 | Haute | | **OK** |
 | SC06 | Pages protégées sans session → `/login` | US-01 | Critique | ✅ | **OK** |
 | SC07 | Un parent qui tape une URL `/staff…` est renvoyé vers `/parent` | US-01, DATA-04 | Critique | ✅ | **OK** |
@@ -45,7 +45,7 @@ Il est tenu à jour par l'IA (règle dans `AGENTS.md`, section 2 bis) : à chaqu
 | SC23 | Écrans parent utilisables à 375 px | US-08 à US-11 | Moyenne | | **OK** |
 | SC24 | Invitation par e-mail au rattachement d'un parent | US-14 | Haute | | **OK** |
 | SC25 | Lien d'invitation : mot de passe choisi, lien réutilisé refusé | US-14 | Haute | | **OK** |
-| SC26 | E-mail au staff à chaque message parent, sans le contenu | US-15 | Haute | | **KO** |
+| SC26 | E-mail au staff à chaque message parent, sans le contenu | US-15 | Haute | | **OK** |
 | SC27 | Carte météo et conseils d'habillement, repli si l'API est indisponible | US-16 | Basse | | **OK** |
 | SC28 | Aucun secret dans le repo ni dans le code envoyé au navigateur | SEC-01 | Critique | | **OK** |
 
@@ -342,8 +342,8 @@ Il est tenu à jour par l'IA (règle dans `AGENTS.md`, section 2 bis) : à chaqu
 - **Étapes** :
   1. Ouvrir la boîte de réception (ou le tableau de bord Resend).
 - **Résultat attendu** : e-mail « Nouveau message de Parent pour Ana Maria » ; il dit qui, pour quel enfant et quand, avec un bouton « Lire le message » ; **le texte du message n'y figure pas** ; l'envoi ne ralentit pas la confirmation côté parent.
-- **Résultat obtenu** : **KO** (30/11/2026, local)
-- **Commentaire** : E-mail délivré, sans le texte du message, envoyé après la confirmation. Mais l'heure était écrite « 23:35 » au lieu de « 23 h 35 » → [BUG002](bugs.md#bug002), mineur, corrigé par le commit `5646d0b` ; e-mail à rejouer sur staging après la fusion.
+- **Résultat obtenu** : **OK** (01/12/2026, staging ; KO le 30/11 en local → BUG002)
+- **Commentaire** : E-mail délivré, sans le texte du message, envoyé après la confirmation. Mais l'heure était écrite « 23:35 » au lieu de « 23 h 35 » → [BUG002](bugs.md#bug002), mineur, corrigé par le commit `5646d0b`. Rejoué sur staging le 01/12 : « mardi 1 décembre à 11 h 18 », lien vers l'adresse de staging, texte du message absent : **OK**.
 
 ### SC27 — Météo et habillement (US-16)
 
@@ -375,7 +375,7 @@ Les scénarios critiques marqués ✅ sont rejoués automatiquement dans un vrai
 
 | Fichier | Tests | Scénarios |
 |---|---|---|
-| `tests/auth.spec.ts` | connexion staff, connexion parent 1, mauvais mot de passe | SC01, SC03, SC02 |
+| `tests/auth.spec.ts` | connexion staff, parent 1, parent 2, mauvais mot de passe | SC01, SC03, SC04, SC02 |
 | `tests/staff-events.spec.ts` | repas pour Ana Maria, blocage médicament pour Sarah, non-régression BUG001 | SC10, SC12, BUG001 |
 | `tests/parent-isolation.spec.ts` | URL d'Ilyès refusée à parent 1, URL staff refusées, pages privées sans session | SC17, SC07, SC06 |
 | `tests/parent-messages.spec.ts` | message de parent 1 retrouvé par le staff en « Nouveau » | SC19 |
@@ -383,7 +383,8 @@ Les scénarios critiques marqués ✅ sont rejoués automatiquement dans un vrai
 | Date | Résultat | Commentaire |
 |---|---|---|
 | 01/12/2026 | 1er lancement : 14 réussis, 6 échoués | Échecs dus aux tests, pas à l'application : `getByRole("alert")` trouvait aussi l'annonceur de navigation de Next.js, et « Ana Maria » apparaissait aussi dans l'historique des messages. Sélecteurs précisés (`main`, groupe « Pour quel enfant ? »). Aucun bug ajouté. |
-| 01/12/2026 | **20 / 20 réussis** (10 tests × 2 appareils, 1,6 min) | Firefox ne démarre pas sur le poste Windows (`spawn UNKNOWN`) : projets limités à Chromium ordinateur et téléphone. |
+| 01/12/2026 | **20 / 20 réussis** en local (10 tests × 2 appareils, 1,6 min) | Firefox ne démarre pas sur le poste Windows (`spawn UNKNOWN`) : projets limités à Chromium ordinateur et téléphone. |
+| 01/12/2026 | **22 / 22 réussis sur staging** (11 tests × 2 appareils, 1,2 min) | Étape A de la mise en production : `E2E_BASE_URL=<staging>` ; ajout de SC04 (parent 2 ne voit qu'Ilyès). Jamais lancé sur la production. |
 
 ## Historique des campagnes
 

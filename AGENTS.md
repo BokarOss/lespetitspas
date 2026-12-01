@@ -124,6 +124,7 @@ Routes de l'application :
 | Ajouter un composant ShadCN | `pnpm dlx shadcn@latest add <composant>` |
 | Lancer les tests end-to-end | `pnpm exec playwright test` (démarre `pnpm dev` ; comptes `E2E_*` dans `.env.local`) |
 | Voir le rapport des tests | `pnpm exec playwright show-report` |
+| Lancer les tests sur staging | `E2E_BASE_URL=<URL de staging>` + `VERCEL_AUTOMATION_BYPASS_SECRET` dans l'environnement, puis `pnpm exec playwright test` (jamais sur la production) |
 
 Avant de déclarer une tâche terminée :
 
