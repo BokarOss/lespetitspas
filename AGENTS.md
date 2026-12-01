@@ -51,6 +51,17 @@ Ne modifie jamais les colonnes ID, User Story ou Critères d'acceptation d'une l
 4. Mets aussi à jour le scénario concerné dans `docs/recette/cahierrecette.md` (KO, puis OK une fois rejoué).
 5. Puis propose le commit : `git add docs/recette/ && git commit -m "docs: maj tableau de bugs"`.
 
+## 2 quater. PV de recette : règle de mise à jour (obligatoire)
+
+Génère et maintiens `docs/recette/pvrecette.md` en synthétisant `docs/recette/cahierrecette.md` et `docs/recette/bugs.md` :
+
+1. **Version** : date, version testée (commit), environnements, navigateurs, testeur.
+2. **Fonctionnalités couvertes** : chaque fonctionnalité avec ses scénarios, ses tests Playwright et son statut (OK / KO).
+3. **Bugs résiduels** : bugs non corrigés, avec leur sévérité et leur justification.
+4. **Risques connus** : ce qui pourrait poser problème en production.
+5. **Laisse vides la ligne « Décision » et la « Justification »** : la décision Go / Go conditionnel / NoGo et son argumentation appartiennent à l'utilisateur, qui tranche et signe. Ne propose pas de décision à sa place.
+6. Mets le PV à jour après chaque campagne de recette, chaque bug corrigé ou chaque risque levé, puis propose le commit : `git add docs/recette/ && git commit -m "docs: maj PV de recette"`.
+
 ## 3. Stack
 
 - **Next.js 16** (App Router, dossier `src/`, TypeScript, Turbopack) : voir le bloc « This is NOT the Next.js you know » en bas de ce fichier.
