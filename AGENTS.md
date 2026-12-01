@@ -31,6 +31,37 @@ Documents de référence, à lire avant toute fonctionnalité :
 
 Ne modifie jamais les colonnes ID, User Story ou Critères d'acceptation d'une ligne existante sans l'accord explicite de l'utilisateur : ce sont des décisions produit.
 
+## 2 bis. Cahier de recette : règle de mise à jour (obligatoire)
+
+`docs/recette/cahierrecette.md` liste les scénarios de recette (SC01, SC02…) avec, pour chacun : objectif, prérequis, étapes, résultat attendu, résultat obtenu, commentaire.
+
+1. **À chaque scénario joué**, ou **dès qu'un comportement de l'application change**, mets à jour `docs/recette/cahierrecette.md` : colonne « Résultat obtenu » de la synthèse et fiche détaillée (**OK**, **KO** ou **Bloquant**), commentaire, et capture d'écran si KO (dans `docs/recette/captures/`).
+2. Un scénario KO renvoie vers le bug correspondant de `docs/recette/bugs.md`.
+3. Ajoute une ligne à « Historique des campagnes » à la fin de chaque campagne (date, environnement, nombre de scénarios OK / KO / Bloquant).
+4. Ne supprime ni ne réécris un scénario sans l'accord de l'utilisateur : c'est lui qui garde la main sur les scénarios. Tu peux en proposer de nouveaux.
+5. Puis propose le commit : `git add docs/recette/ && git commit -m "docs: maj cahier de recette"`.
+
+## 2 ter. Tableau de bugs : règle de mise à jour (obligatoire)
+
+`docs/recette/bugs.md` recense uniquement les anomalies (BUG001, BUG002…).
+
+1. **À chaque bug détecté ou corrigé**, mets à jour `docs/recette/bugs.md` : description en une phrase, page concernée, comportement attendu, comportement observé, sévérité (**Bloquant**, **Majeur** ou **Mineur**), statut (**Nouveau**, **En cours** ou **Corrigé**) et ID du commit ou de la PR de correction.
+2. Propose la sévérité ; c'est l'utilisateur qui la valide, ainsi que la priorité.
+3. Un bug **Bloquant** ou **Majeur** se corrige sur une branche dédiée (`fix/bugXXX-…`), créée depuis `staging`, testée, puis fusionnée dans `staging` avec l'accord de l'utilisateur.
+4. Mets aussi à jour le scénario concerné dans `docs/recette/cahierrecette.md` (KO, puis OK une fois rejoué).
+5. Puis propose le commit : `git add docs/recette/ && git commit -m "docs: maj tableau de bugs"`.
+
+## 2 quater. PV de recette : règle de mise à jour (obligatoire)
+
+Génère et maintiens `docs/recette/pvrecette.md` en synthétisant `docs/recette/cahierrecette.md` et `docs/recette/bugs.md` :
+
+1. **Version** : date, version testée (commit), environnements, navigateurs, testeur.
+2. **Fonctionnalités couvertes** : chaque fonctionnalité avec ses scénarios, ses tests Playwright et son statut (OK / KO).
+3. **Bugs résiduels** : bugs non corrigés, avec leur sévérité et leur justification.
+4. **Risques connus** : ce qui pourrait poser problème en production.
+5. **Laisse vides la ligne « Décision » et la « Justification »** : la décision Go / Go conditionnel / NoGo et son argumentation appartiennent à l'utilisateur, qui tranche et signe. Ne propose pas de décision à sa place.
+6. Mets le PV à jour après chaque campagne de recette, chaque bug corrigé ou chaque risque levé, puis propose le commit : `git add docs/recette/ && git commit -m "docs: maj PV de recette"`.
+
 ## 3. Stack
 
 - **Next.js 16** (App Router, dossier `src/`, TypeScript, Turbopack) : voir le bloc « This is NOT the Next.js you know » en bas de ce fichier.
@@ -91,6 +122,9 @@ Routes de l'application :
 | Vérifier le code (lint) | `pnpm lint` |
 | Builder comme en production | `pnpm build` |
 | Ajouter un composant ShadCN | `pnpm dlx shadcn@latest add <composant>` |
+| Lancer les tests end-to-end | `pnpm exec playwright test` (démarre `pnpm dev` ; comptes `E2E_*` dans `.env.local`) |
+| Voir le rapport des tests | `pnpm exec playwright show-report` |
+| Lancer les tests sur staging | `E2E_BASE_URL=<URL de staging>` + `VERCEL_AUTOMATION_BYPASS_SECRET` dans l'environnement, puis `pnpm exec playwright test` (jamais sur la production) |
 
 Avant de déclarer une tâche terminée :
 
@@ -117,7 +151,9 @@ Avant de déclarer une tâche terminée :
 - **Composants** : Server Components par défaut. `"use client"` seulement quand il faut de l'interactivité (formulaire, compteur, filtre).
 - **Écritures en base** : par des Server Actions (`"use server"`), jamais par une clé secrète côté navigateur.
 - **Sécurité** : chaque règle d'accès est appliquée deux fois : dans l'interface (redirection) **et** dans la base (RLS). L'interface seule ne suffit jamais.
+- **Règle de construction des écrans (obligatoire)** : tous les écrans sont construits avec les composants ShadCN (`src/components/ui/`, ajoutés avec `pnpm dlx shadcn@latest add <composant>`) et respectent la charte « Nuage » ci-dessous, déjà configurée dans `src/app/globals.css`. Utilise les couleurs du thème (`bg-primary`, `text-muted-foreground`, `border-border`…) plutôt que des couleurs écrites en dur.
 - **UI** : réutiliser les composants de `src/components/ui/` avant d'en créer un nouveau. Combiner les classes avec `cn()` de `@/lib/utils`.
+- **Clients Supabase** : `@/lib/supabase/server` dans les Server Components et Server Actions ; `@/lib/supabase/client` seulement dans un Client Component qui en a besoin. Schéma exact des tables : `docs/datamodel.md`.
 - **Imports** : toujours par l'alias `@/` (par exemple `@/components/ui/button`), jamais par `../../`.
 - **Charte « Nuage »** (détails dans `docs/design/script-figma-make.md`) :
   - principale `#2A72B8` (texte blanc) ; bleu clair `#E6F3FC` (texte `#1F5F99`) ;
@@ -168,7 +204,7 @@ import { Button } from "@/components/ui/button";
 
 export function SendButton() {
   return (
-    <Button className="h-11 rounded-xl bg-[#2A72B8] text-white hover:bg-[#1F5F99]">
+    <Button className="h-11 rounded-lg bg-primary text-primary-foreground hover:bg-primary/90">
       Envoyer
     </Button>
   );

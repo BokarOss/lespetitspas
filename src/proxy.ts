@@ -38,6 +38,10 @@ export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const isLogin = pathname === "/login";
 
+  // Routes ouvertes sans session : le lien d'invitation (/auth/confirm) et le
+  // webhook Supabase (/api/invitations, protégé par son propre secret).
+  if (pathname === "/auth/confirm" || pathname.startsWith("/api/")) return response;
+
   const redirectTo = (path: string) => {
     const target = NextResponse.redirect(new URL(path, request.url));
     response.cookies.getAll().forEach((cookie) => target.cookies.set(cookie));

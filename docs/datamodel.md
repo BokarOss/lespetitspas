@@ -80,11 +80,13 @@ Contenu de `events.details` selon le type :
 
 | `type` | Exemple de `details` |
 |---|---|
-| `repas` | `{"quality": "bien_mange", "comment": "..."}` |
-| `sieste` | `{"start": "12:45", "end": "14:30"}` |
-| `activite` | `{"kind": "peinture", "description": "..."}` |
+| `repas` | `{"moment": "midi", "quality": "tout", "note": "..."}` — moment : matin, midi, gouter ; quality : tout, moitie, peu, rien |
+| `sieste` | `{"start": "12:45", "end": "14:30", "quality": "calme", "note": "..."}` — quality : calme, agitee, reveil_precoce |
+| `activite` | `{"name": "Peinture", "note": "..."}` |
 | `medicament` | `{"name": "...", "dose": "...", "authorization_checked": true}` |
-| `incident` | `{"severity": "legere", "description": "..."}` |
+| `incident` | `{"kind": "chute", "severity": "leger", "note": "..."}` — kind : chute, morsure, fievre, autre ; severity : leger, modere, urgent |
+
+L'heure de l'événement est dans `occurred_at` (pour une sieste : son heure de début). `note` est toujours facultative.
 
 Les suppressions sont en cascade : supprimer un enfant supprime ses liens, ses événements et ses messages.
 
@@ -111,3 +113,5 @@ Règle médicament : la base refuse un événement `medicament` si l'enfant a `m
 | 3 | [`03-rls.sql`](sql/03-rls.sql) | droits et policies RLS | oui |
 | 4 | [`04-seed-test.sql`](sql/04-seed-test.sql) | rôle staff, 3 enfants, liens parents | **non** (test seulement) |
 | 5 | [`05-test-rls.sql`](sql/05-test-rls.sql) | vérification des RLS (rollback) | **non** |
+| 7 | [`07-staff-first-names.sql`](sql/07-staff-first-names.sql) | prénom des auteurs staff lisible par les parents (fonction, sans ouvrir `profiles`) | oui |
+| 8 | [`08-service-role-emails.sql`](sql/08-service-role-emails.sql) | lecture de `profiles` et `children` par la clé secrète, côté serveur, pour les e-mails (Phase 7) | oui |
