@@ -1,3 +1,17 @@
+# Les Petits Pas
+
+Application de suivi de la journée des enfants en crèche (vue équipe et vue parent).
+
+| Environnement | URL |
+|---|---|
+| Production | https://lespetitspas-virid.vercel.app |
+| Staging (Preview) | https://lespetitspas-git-staging-letube.vercel.app |
+| Local | http://localhost:3000 |
+
+Documents du projet : [`backlog.md`](backlog.md), [`docs/datamodel.md`](docs/datamodel.md), recette dans [`docs/recette/`](docs/recette/).
+
+---
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
