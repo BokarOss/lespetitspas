@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import Link from "next/link";
 import { LogOut } from "lucide-react";
 import { signOut } from "@/app/actions/auth";
 import { Button } from "@/components/ui/button";
@@ -15,7 +16,14 @@ export function AppHeader() {
   return (
     <header className="border-b border-border bg-card">
       <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-3 px-4">
-        <Logo />
+        {/* « / » renvoie chacun vers son accueil : liste des enfants (équipe) ou « Mes enfants » (parent). */}
+        <Link
+          href="/"
+          aria-label="Les Petits Pas, retour à l'accueil"
+          className="rounded-lg focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+        >
+          <Logo />
+        </Link>
         <div className="flex min-w-0 items-center gap-3">
           <Suspense fallback={null}>
             <CurrentUser />
